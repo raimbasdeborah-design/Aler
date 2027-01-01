@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Album Era Digital Photo Booth</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;700;800;900&family=Shrikhand&display=swap');
+
+    :root {
+      --bg-app: #0d0d10;
+      --panel-bg: #17171d;
+      --panel-border: #2a2a35;
+      --text-main: #f5f5f7;
+      --text-muted: #9a9aa8;
+      --accent: #ef2b2d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px;
+    }
+
+    header.app-header {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--panel-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Controls Panel */
+    .controls {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .era-btn {
+      background: #21212a;
+      border: 1.5px solid #2e2e3a;
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: inherit;
+    }
+
+    .era-btn:hover {
+      border-color: #525266;
+      transform: translateY(-1px);
+    }
+
+    .era-btn.active {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .era-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .era-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .era-sub {
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      display: block;
+      font-weight: 500;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      flex: 1;
+      min-width: 64px;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid #2e2e3a;
+      background: #21212a;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn.active {
+      background: var(--text-main);
+      color: #111;
+      border-color: var(--text-main);
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      background: #101015;
+      border: 1px solid #2d2d39;
+      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .custom-controls {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .custom-controls.visible {
+      display: flex;
+    }
+
+    .color-pickers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .color-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #101015;
+      border: 1px solid #2d2d39;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    input[type="color"] {
+      background: none;
+      border: none;
+      width: 26px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    /* Camera Box */
+    .camera-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0a0a0d;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2c2c38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video#webcam {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+      display: none;
+    }
+
+    .camera-placeholder {
+      text-align: center;
+      padding: 18px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.8);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 999;
+    }
+
+    .flash-overlay.flash {
+      animation: cameraFlash 0.32s ease-out;
+    }
+
+    @keyframes cameraFlash {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #282834; color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid #383847; color: var(--text-main); }
+    .btn-download { background: #f5f5f7; color: #111; padding: 13px 16px; }
+
+    /* Preview Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Photobooth Frame */
+    .booth-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 26px 20px 24px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    .concept-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .booth-header {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .booth-header.visible {
+      display: block;
+    }
+
+    /* Photo Grid */
+    .photo-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: grid;
+      gap: 10px;
+    }
+
+    .photo-grid.layout-3x3 { grid-template-columns: repeat(3, 1fr); }
+    .photo-grid.layout-2x2 { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid.layout-1x4 { grid-template-columns: 1fr; max-width: 240px; }
+
+    .photo-slot {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: rgba(15, 15, 20, 0.55);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-radius 0.2s, border 0.2s;
+    }
+
+    .layout-1x4 .photo-slot {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slot-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .slot-badge {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: rgba(0,0,0,0.68);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .photo-slot:hover .slot-badge {
+      opacity: 1;
+    }
+
+    .booth-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Live Filter CSS classes */
+    .filter-kflash { filter: contrast(1.18) brightness(1.06) saturate(1.12) sepia(0.06); }
+    .filter-film { filter: contrast(1.06) brightness(1.04) saturate(0.95) sepia(0.14); }
+    .filter-mono { filter: grayscale(1) contrast(1.28) brightness(1.02); }
+    .filter-peach { filter: contrast(1.04) brightness(1.08) saturate(1.14) hue-rotate(-5deg); }
+    .filter-none { filter: none; }
+  </style>
+</head>
+<body>
+  <div class="flash-overlay" id="flashOverlay"></div>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-dot" id="brandDot"></div>
+      <h1>Album Era Photo Booth</h1>
+    </div>
+    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">
+      Authentic Era Concept Templates
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Controls -->
+    <aside class="controls">
+      <div>
+        <div class="section-title">1. Choose Album Era Concept</div>
+        <div class="era-grid" id="eraGrid">
+          <button class="era-btn active" data-era="arirang">
+            <span class="era-swatch" style="background: linear-gradient(135deg, #161616 50%, #ef2b2d 50%);"></span>
+            <div>
+              <span class="era-label">ARIRANG</span>
+              <span class="era-sub">Crimson Ribbons</span>
+            </div>
+          </button>
+          <button class="era-btn" data-era="persona">
+            <span class="era-swatch" style="background: linear-gradient(135deg, #f58cb4 50%, #ffdbe9 50%);"></span>
+            <div>
+              <span class="era-label">PERSONA</span>
+              <span class="era-sub">Pink Line-Art</span>
+            </div>
+          </button>
+          <button class="era-btn" data-era="proof">
+            <span class="era-swatch" style="background: linear-gradient(135deg, #0b0b0d 50%, #cfd4dc 50%);"></span>
+            <div>
+              <span class="era-label">PROOF</span>
+              <span class="era-sub">Silver Monolith</span>
+            </div>
+          </button>
+          <button class="era-btn" data-era="dynamite">
+            <span class="era-swatch" style="background: conic-gradient(#ff7b7b, #ffd166, #52b788, #4ea8de, #ff7b7b);"></span>
+            <div>
+              <span class="era-label">DYNAMITE</span>
+              <span class="era-sub">Retro Disco Pop</span>
+            </div>
+          </button>
+          <button class="era-btn" data-era="loveyourself">
+            <span class="era-swatch" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);"></span>
+            <div>
+              <span class="era-label">LOVE YOURSELF</span>
+              <span class="era-sub">Holographic Flower</span>
+            </div>
+          </button>
+          <button class="era-btn" data-era="custom">
+            <span class="era-swatch" style="background: conic-gradient(#ef2b2d, #f59e0b, #10b981, #3b82f6, #ef2b2d);"></span>
+            <div>
+              <span class="era-label">CUSTOM</span>
+              <span class="era-sub">Pick Style &amp; Colors</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="custom-controls" id="customControls">
+          <select id="customTemplateStyle">
+            <option value="arirang">Template: Diagonal Ribbons (Arirang)</option>
+            <option value="persona">Template: Continuous Line-Art (Persona)</option>
+            <option value="proof">Template: Metallic Monolith (Proof)</option>
+            <option value="dynamite">Template: Retro Disco Waves (Dynamite)</option>
+            <option value="loveyourself">Template: Flower Line-Art (Love Yourself)</option>
+          </select>
+          <div class="color-pickers">
+            <label class="color-field">
+              Frame
+              <input type="color" id="customBg" value="#1e1b2e" />
+            </label>
+            <label class="color-field">
+              Accent
+              <input type="color" id="customAccent" value="#a78bfa" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">2. Layout &amp; Photo Filter</div>
+        <div class="pill-row" id="layoutPills" style="margin-bottom: 8px;">
+          <button class="pill-btn active" data-layout="3x3">3×3 (9-Cut)</button>
+          <button class="pill-btn" data-layout="2x2">2×2 (4-Cut)</button>
+          <button class="pill-btn" data-layout="1x4">1×4 Strip</button>
+        </div>
+        <div class="pill-row" id="filterPills">
+          <button class="pill-btn active" data-filter="kflash">K-Flash</button>
+          <button class="pill-btn" data-filter="peach">Peach</button>
+          <button class="pill-btn" data-filter="film">Retro</button>
+          <button class="pill-btn" data-filter="mono">B&amp;W</button>
+          <button class="pill-btn" data-filter="none">Raw</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">3. Era Title</div>
+        <input type="text" id="inputTitle" value="ARIRANG" placeholder="Concept Title" />
+      </div>
+
+      <div>
+        <div class="section-title">4. Camera Booth or Upload</div>
+        <div class="camera-box">
+          <video id="webcam" autoplay playsinline muted></video>
+          <div class="camera-placeholder" id="camPlaceholder">
+            Turn on camera to shoot live with a 3-second countdown &amp; flash, or upload photos directly below.
+          </div>
+          <div class="countdown-overlay" id="countdownText">3</div>
+        </div>
+        <div class="btn-stack" style="margin-top: 10px;">
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="btnStartCam">Start Camera</button>
+            <button class="btn btn-outline" id="btnFlipMirror" disabled>Mirror: On</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnSnapOne" disabled>Snap Next</button>
+            <button class="btn btn-primary" id="btnAutoBurst" disabled>Auto Burst</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="btnUploadBatch">Upload Photos</button>
+            <button class="btn btn-outline" id="btnClearAll">Clear Slots</button>
+          </div>
+          <button class="btn btn-download" id="btnDownload">Download High-Res PNG</button>
+        </div>
+        <input type="file" id="batchFileInput" accept="image/*" multiple hidden />
+        <input type="file" id="singleFileInput" accept="image/*" hidden />
+      </div>
+    </aside>
+
+    <!-- Right Live Strip Preview -->
+    <section class="stage">
+      <div class="booth-frame" id="boothFrame">
+        <svg class="concept-bg-svg" id="conceptBgSvg" viewBox="0 0 440 760" preserveAspectRatio="none"></svg>
+        <div class="booth-header" id="boothHeader"></div>
+        <div class="photo-grid layout-3x3" id="photoGrid"></div>
+        <footer class="booth-footer" id="boothFooter"></footer>
+      </div>
+      <p class="stage-hint">
+        Tip: Click any slot in the frame to upload/replace an individual photo.
+      </p>
+    </section>
+  </main>
+
+  <canvas id="captureCanvas" hidden></canvas>
+  <canvas id="exportCanvas" hidden></canvas>
+
+  <script>
+    const ERAS = {
+      arirang: {
+        template: 'arirang',
+        bg: '#161616',
+        accent: '#ef2b2d',
+        ink: '#ffffff',
+        slotRadius: '0px',
+        slotBorder: '1px solid rgba(255,255,255,0.08)',
+        slotEmptyColor: 'rgba(255,255,255,0.35)',
+        title: 'ARIRANG',
+        defaultFilter: 'kflash'
+      },
+      persona: {
+        template: 'persona',
+        bg: 'linear-gradient(160deg, #f9a8c9 0%, #f472a8 55%, #ec5393 100%)',
+        bgSolid: '#f472a8',
+        accent: '#d81b60',
+        ink: '#ffffff',
+        slotRadius: '10px',
+        slotBorder: '2.5px solid rgba(255,255,255,0.9)',
+        slotEmptyColor: 'rgba(255,255,255,0.75)',
+        title: 'PERSONA',
+        defaultFilter: 'peach'
+      },
+      proof: {
+        template: 'proof',
+        bg: 'linear-gradient(180deg, #09090b 0%, #141418 50%, #09090b 100%)',
+        bgSolid: '#0b0b0e',
+        accent: '#cfd5df',
+        ink: '#e5e7eb',
+        slotRadius: '0px',
+        slotBorder: '1px solid rgba(207,213,223,0.45)',
+        slotEmptyColor: 'rgba(207,213,223,0.4)',
+        title: 'Proof',
+        defaultFilter: 'mono'
+      },
+      dynamite: {
+        template: 'dynamite',
+        bg: '#fdf6e4',
+        bgSolid: '#fdf6e4',
+        accent: '#ff6b6b',
+        ink: '#2d2a32',
+        slotRadius: '16px',
+        slotBorder: '3px solid #ffffff',
+        slotEmptyColor: 'rgba(45,42,50,0.45)',
+        title: 'Dynamite',
+        defaultFilter: 'film'
+      },
+      loveyourself: {
+        template: 'loveyourself',
+        bg: 'linear-gradient(145deg, #fbc2eb 0%, #d8c8f7 48%, #a6c1ee 100%)',
+        bgSolid: '#d8c8f7',
+        accent: '#7c65a9',
+        ink: '#ffffff',
+        slotRadius: '4px',
+        slotBorder: '2px solid rgba(255,255,255,0.85)',
+        slotEmptyColor: 'rgba(255,255,255,0.75)',
+        title: 'LOVE YOURSELF',
+        defaultFilter: 'peach'
+      },
+      custom: {
+        template: 'arirang',
+        bg: '#1e1b2e',
+        bgSolid: '#1e1b2e',
+        accent: '#a78bfa',
+        ink: '#ffffff',
+        slotRadius: '8px',
+        slotBorder: '2px solid rgba(255,255,255,0.35)',
+        slotEmptyColor: 'rgba(255,255,255,0.5)',
+        title: 'CONCEPT',
+        defaultFilter: 'kflash'
+      }
+    };
+
+    const LAYOUT_COUNTS = { '3x3': 9, '2x2': 4, '1x4': 4 };
+
+    const state = {
+      era: 'arirang',
+      layout: '3x3',
+      filter: 'kflash',
+      photos: new Array(9).fill(null),
+      mirror: true,
+      stream: null,
+      isBursting: false,
+      targetSlot: 0
+    };
+
+    const boothFrame = document.getElementById('boothFrame');
+    const conceptBgSvg = document.getElementById('conceptBgSvg');
+    const boothHeader = document.getElementById('boothHeader');
+    const photoGrid = document.getElementById('photoGrid');
+    const boothFooter = document.getElementById('boothFooter');
+    const inputTitle = document.getElementById('inputTitle');
+    const customControls = document.getElementById('customControls');
+    const customTemplateStyle = document.getElementById('customTemplateStyle');
+    const customBg = document.getElementById('customBg');
+    const customAccent = document.getElementById('customAccent');
+    const brandDot = document.getElementById('brandDot');
+
+    const video = document.getElementById('webcam');
+    const camPlaceholder = document.getElementById('camPlaceholder');
+    const countdownText = document.getElementById('countdownText');
+    const flashOverlay = document.getElementById('flashOverlay');
+
+    const btnStartCam = document.getElementById('btnStartCam');
+    const btnFlipMirror = document.getElementById('btnFlipMirror');
+    const btnSnapOne = document.getElementById('btnSnapOne');
+    const btnAutoBurst = document.getElementById('btnAutoBurst');
+    const btnUploadBatch = document.getElementById('btnUploadBatch');
+    const btnClearAll = document.getElementById('btnClearAll');
+    const btnDownload = document.getElementById('btnDownload');
+    const batchFileInput = document.getElementById('batchFileInput');
+    const singleFileInput = document.getElementById('singleFileInput');
+
+    function playShutterSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(900, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.06);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.07);
+      } catch (_) {}
+    }
+
+    function triggerFlash() {
+      flashOverlay.classList.remove('flash');
+      void flashOverlay.offsetWidth;
+      flashOverlay.classList.add('flash');
+      playShutterSound();
+    }
+
+    function getActiveConfig() {
+      const base = ERAS[state.era];
+      if (state.era === 'custom') {
+        const tpl = customTemplateStyle.value;
+        return {
+          ...base,
+          template: tpl,
+          bg: customBg.value,
+          bgSolid: customBg.value,
+          accent: customAccent.value,
+          slotRadius: (tpl === 'dynamite') ? '16px' : (tpl === 'persona' ? '10px' : '2px')
+        };
+      }
+      return base;
+    }
+
+    /* SVG Motifs for Live Preview */
+    function arirangEmblemSVG(size, color) {
+      return `
+        <svg width="${size * 3.15}" height="${size}" viewBox="0 0 189 56" fill="none">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M28 54C43.464 54 56 41.464 56 26C56 10.536 43.464 -2 28 -2C12.536 -2 0 10.536 0 26C0 41.464 12.536 54 28 54ZM28 31.5C31.0376 31.5 33.5 29.0376 33.5 26C33.5 22.9624 31.0376 20.5 28 20.5C24.9624 20.5 22.5 22.9624 22.5 26C22.5 29.0376 24.9624 31.5 28 31.5Z"
+            fill="${color}" transform="translate(0,2)"/>
+          <g transform="translate(65, 2)">
+            <mask id="pm2_${size}">
+              <circle cx="28" cy="26" r="28" fill="white"/>
+              <rect x="-2" y="13.5" width="60" height="6.5" fill="black"/>
+              <rect x="-2" y="32" width="60" height="6.5" fill="black"/>
+            </mask>
+            <circle cx="28" cy="26" r="28" fill="${color}" mask="url(#pm2_${size})"/>
+          </g>
+          <g transform="translate(130, 2)">
+            <mask id="pm3_${size}">
+              <circle cx="28" cy="26" r="28" fill="white"/>
+              <rect x="-2" y="13.5" width="60" height="6.5" fill="black"/>
+              <rect x="-2" y="32" width="60" height="6.5" fill="black"/>
+              <rect x="24.5" y="13.5" width="7" height="25" fill="black"/>
+            </mask>
+            <circle cx="28" cy="26" r="28" fill="${color}" mask="url(#pm3_${size})"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderConceptPreview() {
+      const cfg = getActiveConfig();
+      const title = inputTitle.value.trim() || cfg.title;
+
+      document.documentElement.style.setProperty('--accent', cfg.accent);
+      brandDot.style.background = cfg.accent;
+      brandDot.style.boxShadow = `0 0 12px ${cfg.accent}`;
+
+      boothFrame.style.background = cfg.bg;
+      boothHeader.className = 'booth-header';
+      boothHeader.innerHTML = '';
+      boothFooter.innerHTML = '';
+      conceptBgSvg.innerHTML = '';
+
+      if (cfg.template === 'arirang') {
+        const t = title.toUpperCase();
+        // Diagonal crimson ribbons in SVG
+        conceptBgSvg.innerHTML = `
+          <g transform="translate(220, 65) rotate(-16)">
+            <rect x="-400" y="-22" width="800" height="44" fill="${cfg.accent}" />
+            <text x="0" y="7" fill="${cfg.ink}" font-family="Montserrat" font-weight="900" font-size="22" letter-spacing="3" text-anchor="middle">${t}  ●  ${t}  ●  ${t}  ●  ${t}</text>
+          </g>
+          <g transform="translate(220, 275) rotate(16)">
+            <rect x="-400" y="-22" width="800" height="44" fill="${cfg.accent}" />
+            <text x="0" y="7" fill="${cfg.ink}" font-family="Montserrat" font-weight="900" font-size="22" letter-spacing="3" text-anchor="middle">${t}  ●  ${t}  ●  ${t}  ●  ${t}</text>
+          </g>
+          <g transform="translate(220, 500) rotate(-15)">
+            <rect x="-400" y="-22" width="800" height="44" fill="${cfg.accent}" />
+            <text x="0" y="7" fill="${cfg.ink}" font-family="Montserrat" font-weight="900" font-size="22" letter-spacing="3" text-anchor="middle">${t}  ●  ${t}  ●  ${t}  ●  ${t}</text>
+          </g>
+        `;
+        boothFooter.innerHTML = arirangEmblemSVG(44, cfg.accent);
+      }
+
+      else if (cfg.template === 'persona') {
+        // Continuous line-art overlapping circles + heart strokes (Map of the Soul: Persona)
+        conceptBgSvg.innerHTML = `
+          <g stroke="rgba(255,255,255,0.45)" stroke-width="2.2" fill="none" stroke-linecap="round">
+            <circle cx="80" cy="110" r="75" />
+            <circle cx="370" cy="180" r="95" />
+            <circle cx="220" cy="390" r="145" stroke-dasharray="6 6" opacity="0.5"/>
+            <path d="M 40 610 C 90 540, 170 670, 220 595 C 270 520, 340 640, 410 560" />
+            <path d="M 220 75 C 200 45, 155 55, 165 90 C 175 120, 220 140, 220 140 C 220 140, 265 120, 275 90 C 285 55, 240 45, 220 75 Z" opacity="0.35"/>
+          </g>
+        `;
+        boothHeader.className = 'booth-header visible';
+        boothHeader.innerHTML = `
+          <div style="font-size:0.62rem; letter-spacing:0.28em; font-weight:700; color:rgba(255,255,255,0.92); margin-bottom:2px;">MAP OF THE SOUL</div>
+          <div style="font-family:'Cormorant Garamond', serif; font-size:1.75rem; font-weight:700; letter-spacing:0.14em; color:#fff;">${title.toUpperCase()}</div>
+        `;
+        boothFooter.innerHTML = `
+          <svg width="160" height="46" viewBox="0 0 160 46" fill="none">
+            <path d="M80 39 C80 39 58 26 58 14 C58 7 64 3 70 5 C75 7 80 13 80 13 C80 13 85 7 90 5 C96 3 102 7 102 14 C102 26 80 39 80 39 Z" stroke="#fff" stroke-width="2.2"/>
+            <circle cx="40" cy="22" r="10" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/>
+            <circle cx="120" cy="22" r="10" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/>
+            <line x1="12" y1="22" x2="30" y2="22" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+            <line x1="130" y1="22" x2="148" y2="22" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+          </svg>
+        `;
+      }
+
+      else if (cfg.template === 'proof') {
+        // Metallic silver architectural borders + monolith light streaks
+        conceptBgSvg.innerHTML = `
+          <defs>
+            <linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3f4f6" stop-opacity="0.85"/>
+              <stop offset="50%" stop-color="#9ca3af" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#f9fafb" stop-opacity="0.85"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="420" height="740" fill="none" stroke="url(#silverGrad)" stroke-width="1.4"/>
+          <line x1="150" y1="0" x2="150" y2="760" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="290" y1="0" x2="290" y2="760" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="220" y1="0" x2="220" y2="760" stroke="rgba(255,255,255,0.04)" stroke-width="40"/>
+        `;
+        boothHeader.className = 'booth-header visible';
+        boothHeader.innerHTML = `
+          <div style="font-family:'Cormorant Garamond', serif; font-size:2rem; font-weight:700; letter-spacing:0.18em; color:${cfg.accent};">${title}</div>
+        `;
+        boothFooter.innerHTML = `
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+            <svg width="42" height="44" viewBox="0 0 42 44" fill="none">
+              <polygon points="4,4 18,12 18,36 4,40" fill="${cfg.accent}"/>
+              <polygon points="38,4 24,12 24,36 38,40" fill="${cfg.accent}"/>
+            </svg>
+            <div style="font-size:0.6rem; letter-spacing:0.4em; color:${cfg.accent}; font-weight:700;">ANTHOLOGY</div>
+          </div>
+        `;
+      }
+
+      else if (cfg.template === 'dynamite') {
+        // Retro 70s curved rainbow pastel waves + disco stars
+        conceptBgSvg.innerHTML = `
+          <path d="M -20 90 Q 120 20, 260 95 T 480 70" fill="none" stroke="#ff7b7b" stroke-width="26" opacity="0.85"/>
+          <path d="M -20 116 Q 120 46, 260 121 T 480 96" fill="none" stroke="#ffd166" stroke-width="26" opacity="0.85"/>
+          <path d="M -20 142 Q 120 72, 260 147 T 480 122" fill="none" stroke="#4ecdc4" stroke-width="26" opacity="0.85"/>
+
+          <path d="M -20 530 Q 140 600, 280 515 T 480 560" fill="none" stroke="#ff7b7b" stroke-width="24" opacity="0.75"/>
+          <path d="M -20 554 Q 140 624, 280 539 T 480 584" fill="none" stroke="#ffd166" stroke-width="24" opacity="0.75"/>
+          <path d="M -20 578 Q 140 648, 280 563 T 480 608" fill="none" stroke="#5e60ce" stroke-width="24" opacity="0.65"/>
+
+          <path d="M36 45 L40 56 L51 60 L40 64 L36 75 L32 64 L21 60 L32 56 Z" fill="#ff7b7b"/>
+          <path d="M400 220 L404 231 L415 235 L404 239 L400 250 L396 239 L385 235 L396 231 Z" fill="#4ecdc4"/>
+          <path d="M55 680 L59 690 L69 694 L59 698 L55 708 L51 698 L41 694 L51 690 Z" fill="#ffd166"/>
+        `;
+        boothFooter.innerHTML = `
+          <div style="font-family:'Shrikhand', cursive; font-size:2.1rem; color:${cfg.accent}; text-shadow: 3px 3px 0 #ffd166, 5px 5px 0 #4ecdc4; letter-spacing:0.03em;">
+            ${title}
+          </div>
+        `;
+      }
+
+      else if (cfg.template === 'loveyourself') {
+        // Continuous single-line flower (Smeraldo / Love Yourself blossom)
+        conceptBgSvg.innerHTML = `
+          <g stroke="rgba(255,255,255,0.65)" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M 220 760 C 220 660, 215 620, 220 560" />
+            <path d="M 220 560 C 175 510, 185 450, 220 470 C 255 450, 265 510, 220 560 Z" opacity="0.5"/>
+            <path d="M 220 560 C 150 545, 145 480, 195 495" opacity="0.5"/>
+            <path d="M 220 560 C 290 545, 295 480, 245 495" opacity="0.5"/>
+            <circle cx="80" cy="120" r="60" opacity="0.25"/>
+            <circle cx="370" cy="640" r="70" opacity="0.25"/>
+          </g>
+        `;
+        boothHeader.className = 'booth-header visible';
+        boothHeader.innerHTML = `
+          <div style="font-family:'Cormorant Garamond', serif; font-size:1.3rem; font-weight:700; letter-spacing:0.32em; color:#fff;">${title.toUpperCase()}</div>
+        `;
+        boothFooter.innerHTML = `
+          <svg width="88" height="62" viewBox="0 0 88 62" fill="none">
+            <path d="M44 58 L44 36" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M44 36 C30 28, 30 10, 44 16 C58 10, 58 28, 44 36 Z" stroke="#fff" stroke-width="2"/>
+            <path d="M44 36 C22 36, 16 18, 32 18" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M44 36 C66 36, 72 18, 56 18" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M44 48 C34 45, 32 38, 38 40" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+    }
+
+    function renderGrid() {
+      const cfg = getActiveConfig();
+      const count = LAYOUT_COUNTS[state.layout];
+      photoGrid.className = `photo-grid layout-${state.layout}`;
+      photoGrid.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'photo-slot';
+        slot.style.borderRadius = cfg.slotRadius;
+        slot.style.border = cfg.slotBorder;
+        slot.title = `Click to upload photo for slot ${i + 1}`;
+
+        if (state.photos[i]) {
+          const img = document.createElement('img');
+          img.src = state.photos[i];
+          img.className = `filter-${state.filter}`;
+          slot.appendChild(img);
+
+          const badge = document.createElement('span');
+          badge.className = 'slot-badge';
+          badge.textContent = 'Replace';
+          slot.appendChild(badge);
+        } else {
+          slot.innerHTML = `
+            <div class="slot-empty" style="color:${cfg.slotEmptyColor};">
+              <span style="font-size:1rem;">+</span>
+              <span>CUT ${i + 1}</span>
+            </div>
+          `;
+        }
+
+        slot.addEventListener('click', () => {
+          state.targetSlot = i;
+          singleFileInput.click();
+        });
+
+        photoGrid.appendChild(slot);
+      }
+    }
+
+    // Era Switching
+    document.querySelectorAll('.era-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.era = btn.dataset.era;
+
+        customControls.classList.toggle('visible', state.era === 'custom');
+
+        const cfg = ERAS[state.era];
+        inputTitle.value = cfg.title;
+
+        state.filter = cfg.defaultFilter;
+        document.querySelectorAll('#filterPills .pill-btn').forEach(p => {
+          p.classList.toggle('active', p.dataset.filter === state.filter);
+        });
+
+        renderConceptPreview();
+        renderGrid();
+      });
+    });
+
+    // Layout Switching
+    document.querySelectorAll('#layoutPills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#layoutPills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.layout = btn.dataset.layout;
+        renderGrid();
+      });
+    });
+
+    // Filter Switching
+    document.querySelectorAll('#filterPills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterPills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.filter = btn.dataset.filter;
+        video.className = `filter-${state.filter}`;
+        renderGrid();
+      });
+    });
+
+    [inputTitle, customTemplateStyle, customBg, customAccent].forEach(el => {
+      el.addEventListener('input', () => {
+        renderConceptPreview();
+        renderGrid();
+      });
+    });
+
+    // Camera Controls
+    btnStartCam.addEventListener('click', async () => {
+      if (state.stream) {
+        state.stream.getTracks().forEach(t => t.stop());
+        state.stream = null;
+        video.style.display = 'none';
+        camPlaceholder.style.display = 'block';
+        btnStartCam.textContent = 'Start Camera';
+        btnFlipMirror.disabled = true;
+        btnSnapOne.disabled = true;
+        btnAutoBurst.disabled = true;
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        state.stream = stream;
+        video.srcObject = stream;
+        video.className = `filter-${state.filter}`;
+        video.style.display = 'block';
+        camPlaceholder.style.display = 'none';
+        btnStartCam.textContent = 'Stop Camera';
+        btnFlipMirror.disabled = false;
+        btnSnapOne.disabled = false;
+        btnAutoBurst.disabled = false;
+      } catch (err) {
+        alert('Could not access camera. Please allow camera permissions or use "Upload Photos".');
+      }
+    });
+
+    btnFlipMirror.addEventListener('click', () => {
+      state.mirror = !state.mirror;
+      video.style.transform = state.mirror ? 'scaleX(-1)' : 'scaleX(1)';
+      btnFlipMirror.textContent = `Mirror: ${state.mirror ? 'On' : 'Off'}`;
+    });
+
+    function runCountdown(seconds = 3) {
+      return new Promise(resolve => {
+        let count = seconds;
+        countdownText.textContent = count;
+        countdownText.style.opacity = '1';
+        const timer = setInterval(() => {
+          count--;
+          if (count <= 0) {
+            clearInterval(timer);
+            countdownText.style.opacity = '0';
+            resolve();
+          } else {
+            countdownText.textContent = count;
+          }
+        }, 750);
+      });
+    }
+
+    function captureFrameToSlot(slotIndex) {
+      const canvas = document.getElementById('captureCanvas');
+      const vw = video.videoWidth || 1280;
+      const vh = video.videoHeight || 960;
+      canvas.width = vw;
+      canvas.height = vh;
+      const ctx = canvas.getContext('2d');
+
+      ctx.save();
+      if (state.mirror) {
+        ctx.translate(vw, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(video, 0, 0, vw, vh);
+      ctx.restore();
+
+      triggerFlash();
+      state.photos[slotIndex] = canvas.toDataURL('image/jpeg', 0.92);
+      renderGrid();
+    }
+
+    btnSnapOne.addEventListener('click', async () => {
+      if (!state.stream || state.isBursting) return;
+      const count = LAYOUT_COUNTS[state.layout];
+      let nextIdx = state.photos.slice(0, count).findIndex(p => !p);
+      if (nextIdx === -1) nextIdx = 0;
+
+      state.isBursting = true;
+      btnSnapOne.disabled = true;
+      btnAutoBurst.disabled = true;
+      await runCountdown(3);
+      captureFrameToSlot(nextIdx);
+      state.isBursting = false;
+      btnSnapOne.disabled = false;
+      btnAutoBurst.disabled = false;
+    });
+
+    btnAutoBurst.addEventListener('click', async () => {
+      if (!state.stream || state.isBursting) return;
+      const count = LAYOUT_COUNTS[state.layout];
+      state.isBursting = true;
+      btnSnapOne.disabled = true;
+      btnAutoBurst.disabled = true;
+
+      for (let i = 0; i < count; i++) {
+        await runCountdown(3);
+        captureFrameToSlot(i);
+        await new Promise(r => setTimeout(r, 450));
+      }
+
+      state.isBursting = false;
+      btnSnapOne.disabled = false;
+      btnAutoBurst.disabled = false;
+    });
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    btnUploadBatch.addEventListener('click', () => batchFileInput.click());
+
+    batchFileInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files).slice(0, LAYOUT_COUNTS[state.layout]);
+      for (let i = 0; i < files.length; i++) {
+        state.photos[i] = await readFileAsDataURL(files[i]);
+      }
+      batchFileInput.value = '';
+      renderGrid();
+    });
+
+    singleFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        state.photos[state.targetSlot] = await readFileAsDataURL(file);
+        renderGrid();
+      }
+      singleFileInput.value = '';
+    });
+
+    btnClearAll.addEventListener('click', () => {
+      state.photos.fill(null);
+      renderGrid();
+    });
+
+    /* Canvas Export Engine */
+    function getCanvasFilterString(filterName) {
+      switch (filterName) {
+        case 'kflash': return 'contrast(1.18) brightness(1.06) saturate(1.12) sepia(0.06)';
+        case 'film': return 'contrast(1.06) brightness(1.04) saturate(0.95) sepia(0.14)';
+        case 'mono': return 'grayscale(1) contrast(1.28) brightness(1.02)';
+        case 'peach': return 'contrast(1.04) brightness(1.08) saturate(1.14) hue-rotate(-5deg)';
+        default: return 'none';
+      }
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawImageCover(ctx, img, x, y, w, h) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx, sy, sw, sh;
+      if (imgRatio > boxRatio) {
+        sh = img.height;
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+        sy = 0;
+      } else {
+        sw = img.width;
+        sh = img.width / boxRatio;
+        sx = 0;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function drawArirangEmblem(ctx, centerX, centerY, r, color, bgColor) {
+      const spacing = r * 2.35;
+      const positions = [centerX - spacing, centerX, centerX + spacing];
+      positions.forEach((cx, idx) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, centerY, r, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.fillStyle = bgColor;
+        if (idx === 0) {
+          ctx.beginPath();
+          ctx.arc(cx, centerY, r * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (idx === 1) {
+          ctx.fillRect(cx - r - 2, centerY - r * 0.45, r * 2 + 4, r * 0.24);
+          ctx.fillRect(cx - r - 2, centerY + r * 0.21, r * 2 + 4, r * 0.24);
+        } else {
+          ctx.fillRect(cx - r - 2, centerY - r * 0.45, r * 2 + 4, r * 0.24);
+          ctx.fillRect(cx - r - 2, centerY + r * 0.21, r * 2 + 4, r * 0.24);
+          ctx.fillRect(cx - r * 0.13, centerY - r * 0.45, r * 0.26, r * 0.9);
+        }
+        ctx.restore();
+      });
+    }
+
+    function drawDiscoStar(ctx, cx, cy, size, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - size);
+      ctx.lineTo(cx + size * 0.25, cy - size * 0.25);
+      ctx.lineTo(cx + size, cy);
+      ctx.lineTo(cx + size * 0.25, cy + size * 0.25);
+      ctx.lineTo(cx, cy + size);
+      ctx.lineTo(cx - size * 0.25, cy + size * 0.25);
+      ctx.lineTo(cx - size, cy);
+      ctx.lineTo(cx - size * 0.25, cy - size * 0.25);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    btnDownload.addEventListener('click', async () => {
+      const cfg = getActiveConfig();
+      const title = inputTitle.value.trim() || cfg.title;
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const W = 1080;
+      const H = state.layout === '1x4' ? 2040 : 1880;
+      canvas.width = W;
+      canvas.height = H;
+
+      // 1. Background Fill
+      if (state.era === 'persona') {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#f9a8c9');
+        g.addColorStop(0.55, '#f472a8');
+        g.addColorStop(1, '#ec5393');
+        ctx.fillStyle = g;
+      } else if (state.era === 'loveyourself') {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#fbc2eb');
+        g.addColorStop(0.5, '#d8c8f7');
+        g.addColorStop(1, '#a6c1ee');
+        ctx.fillStyle = g;
+      } else if (state.era === 'proof') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#09090b');
+        g.addColorStop(0.5, '#141418');
+        g.addColorStop(1, '#09090b');
+        ctx.fillStyle = g;
+      } else {
+        ctx.fillStyle = cfg.bgSolid || cfg.bg;
+      }
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Era-Specific Background Artwork
+      if (cfg.template === 'arirang') {
+        const t = title.toUpperCase();
+        const ribbons = [
+          { y: H * 0.06, angle: -16 * Math.PI / 180 },
+          { y: H * 0.35, angle: 16 * Math.PI / 180 },
+          { y: H * 0.64, angle: -15 * Math.PI / 180 }
+        ];
+        ribbons.forEach(rb => {
+          ctx.save();
+          ctx.translate(W / 2, rb.y);
+          ctx.rotate(rb.angle);
+          ctx.fillStyle = cfg.accent;
+          ctx.fillRect(-W, -54, W * 2, 108);
+          ctx.fillStyle = cfg.ink;
+          ctx.font = '900 54px Montserrat, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (let x = -900; x <= 900; x += 560) {
+            ctx.fillText(t, x, 2);
+            drawArirangEmblem(ctx, x + 260, 0, 22, cfg.ink, cfg.accent);
+          }
+          ctx.restore();
+        });
+      } else if (cfg.template === 'persona') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(190, 260, 180, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(910, 440, 230, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(80, 1480);
+        ctx.bezierCurveTo(220, 1320, 410, 1620, 540, 1450);
+        ctx.bezierCurveTo(670, 1280, 840, 1560, 1010, 1370);
+        ctx.stroke();
+        ctx.restore();
+      } else if (cfg.template === 'proof') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(207,213,223,0.45)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+        ctx.fillStyle = 'rgba(255,255,255,0.035)';
+        ctx.fillRect(W / 2 - 50, 0, 100, H);
+        ctx.restore();
+      } else if (cfg.template === 'dynamite') {
+        const drawWave = (yBase, color, width) => {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          ctx.moveTo(-40, yBase);
+          ctx.quadraticCurveTo(300, yBase - 140, 600, yBase + 30);
+          ctx.quadraticCurveTo(880, yBase + 150, W + 40, yBase - 40);
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawWave(210, 'rgba(255,123,123,0.85)', 62);
+        drawWave(272, 'rgba(255,209,102,0.85)', 62);
+        drawWave(334, 'rgba(78,205,196,0.85)', 62);
+        drawWave(1320, 'rgba(255,123,123,0.75)', 56);
+        drawWave(1376, 'rgba(255,209,102,0.75)', 56);
+        drawWave(1432, 'rgba(94,96,206,0.65)', 56);
+        drawDiscoStar(ctx, 90, 130, 34, '#ff7b7b');
+        drawDiscoStar(ctx, 980, 560, 32, '#4ecdc4');
+        drawDiscoStar(ctx, 130, 1680, 30, '#ffd166');
+      } else if (cfg.template === 'loveyourself') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(190, 290, 150, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(900, 1560, 175, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Optional Concept Header
+      let topY = 74;
+      if (cfg.template === 'persona') {
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.textAlign = 'center';
+        ctx.font = '700 22px Montserrat, sans-serif';
+        ctx.fillText('M A P   O F   T H E   S O U L', W / 2, 76);
+        ctx.font = '700 66px "Cormorant Garamond", serif';
+        ctx.fillText(title.toUpperCase(), W / 2, 138);
+        topY = 174;
+      } else if (cfg.template === 'proof') {
+        ctx.fillStyle = cfg.accent;
+        ctx.textAlign = 'center';
+        ctx.font = '700 72px "Cormorant Garamond", serif';
+        ctx.fillText(title, W / 2, 128);
+        topY = 168;
+      } else if (cfg.template === 'loveyourself') {
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = '700 44px "Cormorant Garamond", serif';
+        ctx.fillText(title.toUpperCase().split('').join('  '), W / 2, 118);
+        topY = 156;
+      }
+
+      // 4. Photo Grid
+      const padX = 56;
+      const gap = 24;
+      const count = LAYOUT_COUNTS[state.layout];
+      let cols = 3, rows = 3, slotW, slotH, startX = padX;
+
+      if (state.layout === '3x3') {
+        cols = 3; rows = 3;
+        slotW = (W - padX * 2 - gap * 2) / 3;
+        slotH = slotW * (4 / 3);
+      } else if (state.layout === '2x2') {
+        cols = 2; rows = 2;
+        slotW = (W - padX * 2 - gap) / 2;
+        slotH = slotW * (4 / 3);
+      } else {
+        cols = 1; rows = 4;
+        slotW = 620;
+        slotH = slotW * 0.62;
+        startX = (W - slotW) / 2;
+      }
+
+      const radius = parseInt(cfg.slotRadius, 10) * 2.2 || 0;
+
+      for (let i = 0; i < count; i++) {
+        const c = i % cols;
+        const r = Math.floor(i / cols);
+        const x = startX + c * (slotW + gap);
+        const y = topY + r * (slotH + gap);
+
+        ctx.save();
+        drawRoundedRectPath(ctx, x, y, slotW, slotH, radius);
+        ctx.clip();
+
+        ctx.fillStyle = 'rgba(15,15,20,0.6)';
+        ctx.fillRect(x, y, slotW, slotH);
+
+        if (state.photos[i]) {
+          const img = await loadImage(state.photos[i]);
+          ctx.filter = getCanvasFilterString(state.filter);
+          drawImageCover(ctx, img, x, y, slotW, slotH);
+          ctx.filter = 'none';
+        }
+        ctx.restore();
+
+        if (cfg.template === 'persona' || cfg.template === 'loveyourself') {
+          ctx.save();
+          drawRoundedRectPath(ctx, x, y, slotW, slotH, radius);
+          ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+          ctx.lineWidth = 5;
+          ctx.stroke();
+          ctx.restore();
+        } else if (cfg.template === 'dynamite') {
+          ctx.save();
+          drawRoundedRectPath(ctx, x, y, slotW, slotH, radius);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 8;
+          ctx.stroke();
+          ctx.restore();
+        } else if (cfg.template === 'proof') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(207,213,223,0.45)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, y, slotW, slotH);
+          ctx.restore();
+        }
+      }
+
+      // 5. Era-Specific Footer Emblem
+      const gridBottom = topY + rows * slotH + (rows - 1) * gap;
+      const footerY = gridBottom + (H - gridBottom) / 2;
+
+      if (cfg.template === 'arirang') {
+        drawArirangEmblem(ctx, W / 2, footerY, 58, cfg.accent, cfg.bgSolid || cfg.bg);
+      } else if (cfg.template === 'persona') {
+        ctx.save();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, footerY + 34);
+        ctx.bezierCurveTo(W / 2 - 58, footerY, W / 2 - 58, footerY - 56, W / 2, footerY - 26);
+        ctx.bezierCurveTo(W / 2 + 58, footerY - 56, W / 2 + 58, footerY, W / 2, footerY + 34);
+        ctx.stroke();
+        ctx.beginPath(); ctx.arc(W / 2 - 110, footerY - 6, 24, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(W / 2 + 110, footerY - 6, 24, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      } else if (cfg.template === 'proof') {
+        ctx.save();
+        ctx.fillStyle = cfg.accent;
+        // BTS doors
+        const dw = 48, dh = 94, cy = footerY - 18;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - dw, cy - dh / 2);
+        ctx.lineTo(W / 2 - 10, cy - dh / 2 + 20);
+        ctx.lineTo(W / 2 - 10, cy + dh / 2 - 12);
+        ctx.lineTo(W / 2 - dw, cy + dh / 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(W / 2 + dw, cy - dh / 2);
+        ctx.lineTo(W / 2 + 10, cy - dh / 2 + 20);
+        ctx.lineTo(W / 2 + 10, cy + dh / 2 - 12);
+        ctx.lineTo(W / 2 + dw, cy + dh / 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.font = '700 22px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('A  N  T  H  O  L  O  G  Y', W / 2, footerY + 62);
+        ctx.restore();
+      } else if (cfg.template === 'dynamite') {
+        ctx.save();
+        ctx.font = '88px "Shrikhand", cursive';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#4ecdc4';
+        ctx.fillText(title, W / 2 + 10, footerY + 10);
+        ctx.fillStyle = '#ffd166';
+        ctx.fillText(title, W / 2 + 5, footerY + 5);
+        ctx.fillStyle = cfg.accent;
+        ctx.fillText(title, W / 2, footerY);
+        ctx.restore();
+      } else if (cfg.template === 'loveyourself') {
+        ctx.save();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        const fx = W / 2, fy = footerY + 10;
+        ctx.beginPath(); ctx.moveTo(fx, fy + 45); ctx.lineTo(fx, fy - 4); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(fx, fy - 4);
+        ctx.bezierCurveTo(fx - 34, fy - 24, fx - 34, fy - 68, fx, fy - 52);
+        ctx.bezierCurveTo(fx + 34, fy - 68, fx + 34, fy - 24, fx, fy - 4);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(fx, fy - 4);
+        ctx.bezierCurveTo(fx - 54, fy - 4, fx - 66, fy - 46, fx - 28, fy - 46);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(fx, fy - 4);
+        ctx.bezierCurveTo(fx + 54, fy - 4, fx + 66, fy - 46, fx + 28, fy - 46);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const link = document.createElement('a');
+      link.download = `${title.toLowerCase().replace(/\s+/g, '-')}-photobooth.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Init
+    renderConceptPreview();
+    renderGrid();
+  </script>
+</body>
+</html>
