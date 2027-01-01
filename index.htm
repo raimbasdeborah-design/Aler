@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BTS Complete Discography — Digital Photo Booth</title>
+  <title>BTS Complete Discography &amp; Sticker Photo Booth</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;700;800;900&family=Playfair+Display:wght@700;900&family=Shrikhand&display=swap');
 
@@ -26,12 +26,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 56px;
     }
 
     header.app-header {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -54,14 +54,14 @@
 
     .workspace {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       display: grid;
-      grid-template-columns: 410px 1fr;
+      grid-template-columns: 420px 1fr;
       gap: 28px;
       align-items: start;
     }
 
-    @media (max-width: 940px) {
+    @media (max-width: 960px) {
       .workspace { grid-template-columns: 1fr; }
     }
 
@@ -73,7 +73,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .section-title {
@@ -89,84 +89,46 @@
     }
 
     /* Chapter Tabs */
-    .chapter-tabs {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
+    .chapter-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
     .chapter-tab {
-      background: #22222c;
-      border: 1px solid #30303d;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 6px;
-      cursor: pointer;
+      background: #22222c; border: 1px solid #30303d; color: var(--text-muted);
+      font-family: inherit; font-size: 0.64rem; font-weight: 700;
+      padding: 5px 8px; border-radius: 6px; cursor: pointer;
     }
-
-    .chapter-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .chapter-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* Scrollable Era Grid */
     .era-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      max-height: 252px;
-      overflow-y: auto;
-      padding-right: 4px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+      max-height: 225px; overflow-y: auto; padding-right: 4px;
     }
-
     .era-grid::-webkit-scrollbar { width: 5px; }
     .era-grid::-webkit-scrollbar-thumb { background: #343444; border-radius: 4px; }
 
     .era-btn {
-      background: #21212a;
-      border: 1.5px solid #2e2e3a;
-      color: var(--text-main);
-      padding: 8px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: inherit;
+      background: #21212a; border: 1.5px solid #2e2e3a; color: var(--text-main);
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; text-align: left;
+      transition: all 0.15s ease; display: flex; align-items: center; gap: 8px; font-family: inherit;
     }
-
     .era-btn.hidden { display: none; }
     .era-btn:hover { border-color: #525266; }
-    .era-btn.active {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.07);
-    }
+    .era-btn.active { border-color: var(--accent); background: rgba(255, 255, 255, 0.07); }
 
     .era-swatch {
-      width: 18px; height: 18px; border-radius: 50%;
-      flex-shrink: 0; border: 1px solid rgba(255,255,255,0.28);
+      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.28);
     }
-
     .era-label { font-size: 0.72rem; font-weight: 700; line-height: 1.15; }
     .era-sub { font-size: 0.6rem; color: var(--text-muted); display: block; font-weight: 500; margin-top: 1px; }
 
     .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
-
     .pill-btn {
-      flex: 1; min-width: 60px; padding: 8px 8px;
+      flex: 1; min-width: 56px; padding: 8px 7px;
       border-radius: 8px; border: 1px solid #2e2e3a;
       background: #21212a; color: var(--text-muted);
-      font-family: inherit; font-size: 0.72rem; font-weight: 700;
+      font-family: inherit; font-size: 0.71rem; font-weight: 700;
       cursor: pointer; transition: all 0.15s;
     }
-
     .pill-btn.active { background: var(--text-main); color: #111; border-color: var(--text-main); }
 
     input[type="text"], select {
@@ -174,7 +136,6 @@
       color: var(--text-main); padding: 9px 11px; border-radius: 8px;
       font-family: inherit; font-size: 0.78rem; font-weight: 600;
     }
-
     input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); }
 
     .custom-controls { display: none; flex-direction: column; gap: 8px; margin-top: 8px; }
@@ -186,7 +147,6 @@
       background: #101015; border: 1px solid #2d2d39;
       padding: 6px 10px; border-radius: 8px; font-size: 0.72rem; color: var(--text-muted);
     }
-
     input[type="color"] { background: none; border: none; width: 26px; height: 22px; cursor: pointer; }
 
     /* Camera Box */
@@ -195,10 +155,8 @@
       background: #0a0a0d; border-radius: 12px; overflow: hidden;
       border: 1px solid #2c2c38; display: flex; align-items: center; justify-content: center;
     }
-
     video#webcam { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none; }
-    .camera-placeholder { text-align: center; padding: 18px; color: var(--text-muted); font-size: 0.76rem; line-height: 1.5; }
-
+    .camera-placeholder { text-align: center; padding: 18px; color: var(--text-muted); font-size: 0.75rem; line-height: 1.5; }
     .countdown-overlay {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       font-size: 4rem; font-weight: 900; color: #fff;
@@ -211,15 +169,13 @@
 
     .btn-stack { display: flex; flex-direction: column; gap: 8px; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
     .btn {
       padding: 10px 12px; border-radius: 10px; border: none;
-      font-family: inherit; font-size: 0.76rem; font-weight: 800;
+      font-family: inherit; font-size: 0.74rem; font-weight: 800;
       text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer;
       transition: transform 0.12s, opacity 0.15s;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; }
@@ -227,8 +183,66 @@
     .btn-outline { background: transparent; border: 1px solid #383847; color: var(--text-main); }
     .btn-download { background: #f5f5f7; color: #111; padding: 13px 16px; }
 
+    /* Sticker Generator Section */
+    .sticker-box {
+      background: #121217;
+      border: 1px solid #282833;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sticker-tray {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .sticker-tray::-webkit-scrollbar { width: 4px; }
+    .sticker-tray::-webkit-scrollbar-thumb { background: #343444; border-radius: 4px; }
+
+    .sticker-chip {
+      aspect-ratio: 1;
+      background: #1e1e26;
+      border: 1px solid #2f2f3c;
+      border-radius: 9px;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .sticker-chip:hover { transform: scale(1.07); border-color: var(--accent); }
+    .sticker-chip img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
     /* Preview Stage */
-    .stage { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .stage { display: flex; flex-direction: column; align-items: center; gap: 14px; position: sticky; top: 18px; }
     .stage-hint { font-size: 0.75rem; color: var(--text-muted); text-align: center; }
 
     .booth-frame {
@@ -255,7 +269,6 @@
       position: relative; aspect-ratio: 3 / 4; background: rgba(15, 15, 20, 0.45);
       overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
-
     .layout-1x4 .photo-slot { aspect-ratio: 4 / 3; }
     .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -263,13 +276,11 @@
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       font-size: 0.68rem; font-weight: 700; text-align: center; padding: 6px;
     }
-
     .slot-badge {
       position: absolute; bottom: 5px; right: 5px;
       background: rgba(0,0,0,0.68); color: #fff; font-size: 0.58rem; font-weight: 700;
       padding: 2px 5px; border-radius: 4px; opacity: 0; transition: opacity 0.15s;
     }
-
     .photo-slot:hover .slot-badge { opacity: 1; }
 
     .booth-footer {
@@ -277,6 +288,75 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       width: 100%; text-align: center;
     }
+
+    /* Placed Stickers Overlay Layer */
+    .sticker-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .placed-sticker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .placed-sticker:active { cursor: grabbing; }
+
+    .placed-sticker img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+    }
+
+    .placed-sticker.selected {
+      outline: 2px dashed rgba(255, 255, 255, 0.92);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .sticker-del-btn {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #ef2b2d;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    .placed-sticker.selected .sticker-del-btn { display: flex; }
+
+    /* Selected Sticker Inspector Bar */
+    .sticker-inspector {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sticker-inspector.visible { display: flex; }
 
     .filter-kflash { filter: contrast(1.18) brightness(1.06) saturate(1.12) sepia(0.06); }
     .filter-film { filter: contrast(1.06) brightness(1.04) saturate(0.95) sepia(0.14); }
@@ -291,22 +371,22 @@
   <header class="app-header">
     <div class="brand">
       <div class="brand-dot" id="brandDot"></div>
-      <h1>BTS All-Eras Digital Photo Booth</h1>
+      <h1>BTS All-Eras &amp; Sticker Photo Booth</h1>
     </div>
     <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">
-      2013 – 2026 Complete Album Concept Templates
+      2013 – 2026 Era Concepts + Custom Photo-to-Sticker Maker
     </div>
   </header>
 
   <main class="workspace">
     <!-- Left Controls -->
     <aside class="controls">
+      <!-- 1. Album Eras -->
       <div>
         <div class="section-title">
           <span>1. Choose Album Era</span>
-          <span id="eraCountLabel" style="font-weight:600; color:#7c7c8d;">20 Concepts</span>
+          <span style="font-weight:600; color:#7c7c8d;">20 Concepts</span>
         </div>
-
         <div class="chapter-tabs" id="chapterTabs">
           <button class="chapter-tab active" data-chap="all">All</button>
           <button class="chapter-tab" data-chap="school">School</button>
@@ -315,9 +395,7 @@
           <button class="chapter-tab" data-chap="mots">MOTS &amp; BE</button>
           <button class="chapter-tab" data-chap="recent">2020–2026</button>
         </div>
-
         <div class="era-grid" id="eraGrid"></div>
-
         <div class="custom-controls" id="customControls">
           <select id="customTemplateStyle">
             <option value="arirang">Style: Diagonal Ribbons (Arirang)</option>
@@ -335,6 +413,7 @@
         </div>
       </div>
 
+      <!-- 2. Layout & Filter -->
       <div>
         <div class="section-title">2. Layout &amp; Photo Filter</div>
         <div class="pill-row" id="layoutPills" style="margin-bottom: 8px;">
@@ -351,17 +430,19 @@
         </div>
       </div>
 
+      <!-- 3. Era Title -->
       <div>
         <div class="section-title">3. Era Title</div>
         <input type="text" id="inputTitle" value="ARIRANG" placeholder="Concept Title" />
       </div>
 
+      <!-- 4. Camera or Upload -->
       <div>
-        <div class="section-title">4. Camera Booth or Upload</div>
+        <div class="section-title">4. Camera Booth or Upload Photos</div>
         <div class="camera-box">
           <video id="webcam" autoplay playsinline muted></video>
           <div class="camera-placeholder" id="camPlaceholder">
-            Turn on camera to shoot live with a 3-second countdown &amp; flash, or upload photos directly below.
+            Start camera for a 3-sec countdown &amp; flash, or upload photos directly below.
           </div>
           <div class="countdown-overlay" id="countdownText">3</div>
         </div>
@@ -378,11 +459,52 @@
             <button class="btn btn-secondary" id="btnUploadBatch">Upload Photos</button>
             <button class="btn btn-outline" id="btnClearAll">Clear Slots</button>
           </div>
-          <button class="btn btn-download" id="btnDownload">Download High-Res PNG</button>
         </div>
         <input type="file" id="batchFileInput" accept="image/*" multiple hidden />
         <input type="file" id="singleFileInput" accept="image/*" hidden />
       </div>
+
+      <!-- 5. Sticker Generator -->
+      <div>
+        <div class="section-title">
+          <span>5. Sticker Generator</span>
+          <span style="font-weight:600; color:#7c7c8d;">Click to add</span>
+        </div>
+
+        <div class="sticker-box">
+          <div style="font-size:0.66rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">
+            Turn Any Picture Into a Sticker
+          </div>
+          <div class="pill-row" id="stickerShapePills">
+            <button class="pill-btn active" data-shape="circle">Circle</button>
+            <button class="pill-btn" data-shape="heart">Heart</button>
+            <button class="pill-btn" data-shape="star">Star</button>
+            <button class="pill-btn" data-shape="rounded">Round</button>
+            <button class="pill-btn" data-shape="original">PNG</button>
+          </div>
+          <div class="toggle-row">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="stickerWhiteBorder" checked style="accent-color:var(--accent);" />
+              White Die-Cut Border
+            </label>
+            <span style="font-size:0.66rem; color:#7c7c8d;">Auto cutout</span>
+          </div>
+          <div class="slider-row">
+            <span>Remove White BG</span>
+            <input type="range" id="stickerBgThreshold" min="0" max="80" value="0" />
+            <span id="bgThreshVal" style="width:28px; text-align:right;">0</span>
+          </div>
+          <button class="btn btn-primary" id="btnCreatePhotoSticker">Upload Picture → Make Sticker</button>
+          <input type="file" id="stickerFileInput" accept="image/*" multiple hidden />
+
+          <div style="font-size:0.66rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px;">
+            Sticker Tray (Click to Place on Frame)
+          </div>
+          <div class="sticker-tray" id="stickerTray"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-download" id="btnDownload">Download High-Res PNG</button>
     </aside>
 
     <!-- Right Live Strip Preview -->
@@ -392,9 +514,31 @@
         <div class="booth-header" id="boothHeader"></div>
         <div class="photo-grid layout-3x3" id="photoGrid"></div>
         <footer class="booth-footer" id="boothFooter"></footer>
+        <div class="sticker-layer" id="stickerLayer"></div>
       </div>
+
+      <!-- Selected Sticker Inspector -->
+      <div class="sticker-inspector" id="stickerInspector">
+        <div class="section-title" style="margin-bottom:2px;">
+          <span>Edit Selected Sticker</span>
+          <button class="btn btn-outline" id="btnDeselectSticker" style="padding:3px 8px; font-size:0.62rem;">Done</button>
+        </div>
+        <div class="slider-row">
+          <span style="width:48px;">Size</span>
+          <input type="range" id="stickerSizeSlider" min="8" max="45" value="18" />
+        </div>
+        <div class="slider-row">
+          <span style="width:48px;">Rotate</span>
+          <input type="range" id="stickerRotateSlider" min="-180" max="180" value="0" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="btnDupSticker" style="padding:8px;">Duplicate</button>
+          <button class="btn btn-outline" id="btnDelSticker" style="padding:8px; border-color:#ef2b2d; color:#ff6b6b;">Remove</button>
+        </div>
+      </div>
+
       <p class="stage-hint">
-        Tip: Click any slot in the frame to upload or replace an individual photo.
+        Tip: Click any photo slot to upload/replace a photo. Drag stickers anywhere on the frame!
       </p>
     </section>
   </main>
@@ -557,7 +701,11 @@
       mirror: true,
       stream: null,
       isBursting: false,
-      targetSlot: 0
+      targetSlot: 0,
+      stickerShape: 'circle',
+      trayStickers: [],
+      placedStickers: [],
+      selectedStickerId: null
     };
 
     const eraGrid = document.getElementById('eraGrid');
@@ -566,6 +714,7 @@
     const boothHeader = document.getElementById('boothHeader');
     const photoGrid = document.getElementById('photoGrid');
     const boothFooter = document.getElementById('boothFooter');
+    const stickerLayer = document.getElementById('stickerLayer');
     const inputTitle = document.getElementById('inputTitle');
     const customControls = document.getElementById('customControls');
     const customTemplateStyle = document.getElementById('customTemplateStyle');
@@ -588,7 +737,21 @@
     const batchFileInput = document.getElementById('batchFileInput');
     const singleFileInput = document.getElementById('singleFileInput');
 
-    // Populate Era Grid
+    // Sticker DOM
+    const stickerTray = document.getElementById('stickerTray');
+    const stickerFileInput = document.getElementById('stickerFileInput');
+    const btnCreatePhotoSticker = document.getElementById('btnCreatePhotoSticker');
+    const stickerWhiteBorder = document.getElementById('stickerWhiteBorder');
+    const stickerBgThreshold = document.getElementById('stickerBgThreshold');
+    const bgThreshVal = document.getElementById('bgThreshVal');
+    const stickerInspector = document.getElementById('stickerInspector');
+    const stickerSizeSlider = document.getElementById('stickerSizeSlider');
+    const stickerRotateSlider = document.getElementById('stickerRotateSlider');
+    const btnDupSticker = document.getElementById('btnDupSticker');
+    const btnDelSticker = document.getElementById('btnDelSticker');
+    const btnDeselectSticker = document.getElementById('btnDeselectSticker');
+
+    /* --- Era UI --- */
     function buildEraButtons() {
       eraGrid.innerHTML = '';
       Object.entries(ERAS).forEach(([key, cfg]) => {
@@ -598,10 +761,7 @@
         btn.dataset.chap = cfg.chap;
         btn.innerHTML = `
           <span class="era-swatch" style="background:${cfg.swatch};"></span>
-          <div>
-            <span class="era-label">${cfg.name}</span>
-            <span class="era-sub">${cfg.sub}</span>
-          </div>
+          <div><span class="era-label">${cfg.name}</span><span class="era-sub">${cfg.sub}</span></div>
         `;
         btn.addEventListener('click', () => selectEra(key));
         eraGrid.appendChild(btn);
@@ -620,7 +780,6 @@
       state.era = key;
       document.querySelectorAll('.era-btn').forEach(b => b.classList.toggle('active', b.dataset.era === key));
       customControls.classList.toggle('visible', key === 'custom');
-
       const cfg = ERAS[key];
       inputTitle.value = cfg.title;
       state.filter = cfg.filter;
@@ -646,12 +805,8 @@
       if (state.era === 'custom') {
         const tpl = customTemplateStyle.value;
         return {
-          ...base,
-          template: tpl,
-          bg: customBg.value,
-          bgStops: [customBg.value, customBg.value],
-          accent: customAccent.value,
-          radius: (tpl === 'dynamite') ? 16 : (tpl === 'persona' ? 10 : 2)
+          ...base, template: tpl, bg: customBg.value, bgStops: [customBg.value, customBg.value],
+          accent: customAccent.value, radius: (tpl === 'dynamite') ? 16 : (tpl === 'persona' ? 10 : 2)
         };
       }
       return base;
@@ -664,30 +819,19 @@
             d="M28 54C43.464 54 56 41.464 56 26C56 10.536 43.464 -2 28 -2C12.536 -2 0 10.536 0 26C0 41.464 12.536 54 28 54ZM28 31.5C31.0376 31.5 33.5 29.0376 33.5 26C33.5 22.9624 31.0376 20.5 28 20.5C24.9624 20.5 22.5 22.9624 22.5 26C22.5 29.0376 24.9624 31.5 28 31.5Z"
             fill="${color}" transform="translate(0,2)"/>
           <g transform="translate(65, 2)">
-            <mask id="pm2_${size}">
-              <circle cx="28" cy="26" r="28" fill="white"/>
-              <rect x="-2" y="13.5" width="60" height="6.5" fill="black"/>
-              <rect x="-2" y="32" width="60" height="6.5" fill="black"/>
-            </mask>
+            <mask id="pm2_${size}"><circle cx="28" cy="26" r="28" fill="white"/><rect x="-2" y="13.5" width="60" height="6.5" fill="black"/><rect x="-2" y="32" width="60" height="6.5" fill="black"/></mask>
             <circle cx="28" cy="26" r="28" fill="${color}" mask="url(#pm2_${size})"/>
           </g>
           <g transform="translate(130, 2)">
-            <mask id="pm3_${size}">
-              <circle cx="28" cy="26" r="28" fill="white"/>
-              <rect x="-2" y="13.5" width="60" height="6.5" fill="black"/>
-              <rect x="-2" y="32" width="60" height="6.5" fill="black"/>
-              <rect x="24.5" y="13.5" width="7" height="25" fill="black"/>
-            </mask>
+            <mask id="pm3_${size}"><circle cx="28" cy="26" r="28" fill="white"/><rect x="-2" y="13.5" width="60" height="6.5" fill="black"/><rect x="-2" y="32" width="60" height="6.5" fill="black"/><rect x="24.5" y="13.5" width="7" height="25" fill="black"/></mask>
             <circle cx="28" cy="26" r="28" fill="${color}" mask="url(#pm3_${size})"/>
           </g>
-        </svg>
-      `;
+        </svg>`;
     }
 
     function renderConceptPreview() {
       const cfg = getActiveConfig();
       const title = inputTitle.value.trim() || cfg.title;
-
       document.documentElement.style.setProperty('--accent', cfg.accent);
       brandDot.style.background = cfg.accent;
       brandDot.style.boxShadow = `0 0 12px ${cfg.accent}`;
@@ -704,170 +848,87 @@
           conceptBgSvg.innerHTML = `
             <g transform="translate(220,65) rotate(-16)"><rect x="-400" y="-22" width="800" height="44" fill="${cfg.accent}"/><text x="0" y="7" fill="${cfg.ink}" font-family="Montserrat" font-weight="900" font-size="22" letter-spacing="3" text-anchor="middle">${t} ● ${t} ● ${t} ● ${t}</text></g>
             <g transform="translate(220,275) rotate(16)"><rect x="-400" y="-22" width="800" height="44" fill="${cfg.accent}"/><text x="0" y="7" fill="${cfg.ink}" font-family="Montserrat" font-weight="900" font-size="22" letter-spacing="3" text-anchor="middle">${t} ● ${t} ● ${t} ● ${t}</text></g>
-            <g transform="translate(220,500) rotate(-15)"><rect x="-400" y="-22" width="800" height="44" fill="${cfg.accent}"/><text x="0" y="7" fill="${cfg.ink}" font-family="Montserrat" font-weight="900" font-size="22" letter-spacing="3" text-anchor="middle">${t} ● ${t} ● ${t} ● ${t}</text></g>
-          `;
+            <g transform="translate(220,500) rotate(-15)"><rect x="-400" y="-22" width="800" height="44" fill="${cfg.accent}"/><text x="0" y="7" fill="${cfg.ink}" font-family="Montserrat" font-weight="900" font-size="22" letter-spacing="3" text-anchor="middle">${t} ● ${t} ● ${t} ● ${t}</text></g>`;
           boothFooter.innerHTML = arirangEmblemSVG(44, cfg.accent);
           break;
         }
         case 'persona': {
-          conceptBgSvg.innerHTML = `
-            <g stroke="rgba(255,255,255,0.45)" stroke-width="2.2" fill="none" stroke-linecap="round">
-              <circle cx="80" cy="110" r="75"/><circle cx="370" cy="180" r="95"/>
-              <path d="M 40 610 C 90 540, 170 670, 220 595 C 270 520, 340 640, 410 560"/>
-            </g>`;
+          conceptBgSvg.innerHTML = `<g stroke="rgba(255,255,255,0.45)" stroke-width="2.2" fill="none"><circle cx="80" cy="110" r="75"/><circle cx="370" cy="180" r="95"/><path d="M 40 610 C 90 540, 170 670, 220 595 C 270 520, 340 640, 410 560"/></g>`;
           boothHeader.className = 'booth-header visible';
-          boothHeader.innerHTML = `
-            <div style="font-size:0.6rem;letter-spacing:0.28em;font-weight:700;color:rgba(255,255,255,0.92);">MAP OF THE SOUL</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;letter-spacing:0.14em;color:#fff;">${title.toUpperCase()}</div>`;
-          boothFooter.innerHTML = `
-            <svg width="160" height="46" viewBox="0 0 160 46" fill="none">
-              <path d="M80 39 C80 39 58 26 58 14 C58 7 64 3 70 5 C75 7 80 13 80 13 C80 13 85 7 90 5 C96 3 102 7 102 14 C102 26 80 39 80 39 Z" stroke="#fff" stroke-width="2.2"/>
-              <circle cx="40" cy="22" r="10" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/>
-              <circle cx="120" cy="22" r="10" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/>
-            </svg>`;
+          boothHeader.innerHTML = `<div style="font-size:0.6rem;letter-spacing:0.28em;font-weight:700;color:rgba(255,255,255,0.92);">MAP OF THE SOUL</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;letter-spacing:0.14em;color:#fff;">${title.toUpperCase()}</div>`;
+          boothFooter.innerHTML = `<svg width="160" height="46" viewBox="0 0 160 46" fill="none"><path d="M80 39 C80 39 58 26 58 14 C58 7 64 3 70 5 C75 7 80 13 80 13 C80 13 85 7 90 5 C96 3 102 7 102 14 C102 26 80 39 80 39 Z" stroke="#fff" stroke-width="2.2"/><circle cx="40" cy="22" r="10" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/><circle cx="120" cy="22" r="10" stroke="rgba(255,255,255,0.75)" stroke-width="1.6"/></svg>`;
           break;
         }
         case 'mots7': {
-          conceptBgSvg.innerHTML = `
-            <g fill="none" stroke-linecap="round">
-              <path d="M40 30 L400 30 L210 730" stroke="rgba(29,78,216,0.12)" stroke-width="32"/>
-              <path d="M55 45 L410 45 L225 730" stroke="rgba(17,24,39,0.08)" stroke-width="18"/>
-              <path d="M25 60 L385 60 L195 730" stroke="rgba(234,179,8,0.14)" stroke-width="14"/>
-            </g>`;
+          conceptBgSvg.innerHTML = `<g fill="none" stroke-linecap="round"><path d="M40 30 L400 30 L210 730" stroke="rgba(29,78,216,0.12)" stroke-width="32"/><path d="M55 45 L410 45 L225 730" stroke="rgba(17,24,39,0.08)" stroke-width="18"/></g>`;
           boothHeader.className = 'booth-header visible';
-          boothHeader.innerHTML = `
-            <div style="font-size:0.6rem;letter-spacing:0.3em;font-weight:800;color:${cfg.ink};">MAP OF THE SOUL</div>`;
-          boothFooter.innerHTML = `
-            <div style="position:relative;height:52px;display:flex;align-items:center;justify-content:center;">
-              <span style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:${cfg.accent};opacity:0.85;transform:translate(-4px,-2px);">${title}</span>
-              <span style="position:absolute;font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:${cfg.ink};opacity:0.55;transform:translate(3px,2px);">${title}</span>
-            </div>`;
+          boothHeader.innerHTML = `<div style="font-size:0.6rem;letter-spacing:0.3em;font-weight:800;color:${cfg.ink};">MAP OF THE SOUL</div>`;
+          boothFooter.innerHTML = `<div style="position:relative;height:52px;display:flex;align-items:center;justify-content:center;"><span style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:${cfg.accent};opacity:0.85;transform:translate(-4px,-2px);">${title}</span><span style="position:absolute;font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:${cfg.ink};opacity:0.55;transform:translate(3px,2px);">${title}</span></div>`;
           break;
         }
         case 'wings': {
-          conceptBgSvg.innerHTML = `
-            <rect x="12" y="12" width="416" height="736" fill="none" stroke="rgba(203,213,225,0.22)" stroke-width="1.2"/>
-            <line x1="220" y1="0" x2="220" y2="760" stroke="rgba(203,213,225,0.07)" stroke-width="1"/>`;
+          conceptBgSvg.innerHTML = `<rect x="12" y="12" width="416" height="736" fill="none" stroke="rgba(203,213,225,0.22)" stroke-width="1.2"/>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;letter-spacing:0.32em;color:${cfg.ink};">${title.toUpperCase()}</div>`;
-          boothFooter.innerHTML = `
-            <svg width="190" height="44" viewBox="0 0 190 44" fill="none">
-              <circle cx="26" cy="22" r="16" stroke="${cfg.accent}" stroke-width="1.8"/>
-              <path d="M26 6 A16 16 0 0 1 26 38 Z" fill="${cfg.accent}" opacity="0.55"/>
-              <circle cx="72" cy="22" r="16" stroke="${cfg.accent}" stroke-width="1.8"/>
-              <circle cx="72" cy="22" r="7" fill="${cfg.accent}" opacity="0.65"/>
-              <circle cx="118" cy="22" r="16" stroke="${cfg.accent}" stroke-width="1.8"/>
-              <line x1="106" y1="10" x2="130" y2="34" stroke="${cfg.accent}" stroke-width="1.8"/>
-              <circle cx="164" cy="22" r="16" stroke="${cfg.accent}" stroke-width="1.8"/>
-              <path d="M150 22 Q164 8 178 22 Q164 36 150 22 Z" fill="${cfg.accent}" opacity="0.5"/>
-            </svg>`;
+          boothFooter.innerHTML = `<svg width="190" height="44" viewBox="0 0 190 44" fill="none"><circle cx="26" cy="22" r="16" stroke="${cfg.accent}" stroke-width="1.8"/><path d="M26 6 A16 16 0 0 1 26 38 Z" fill="${cfg.accent}" opacity="0.55"/><circle cx="72" cy="22" r="16" stroke="${cfg.accent}" stroke-width="1.8"/><circle cx="72" cy="22" r="7" fill="${cfg.accent}" opacity="0.65"/><circle cx="118" cy="22" r="16" stroke="${cfg.accent}" stroke-width="1.8"/><line x1="106" y1="10" x2="130" y2="34" stroke="${cfg.accent}" stroke-width="1.8"/><circle cx="164" cy="22" r="16" stroke="${cfg.accent}" stroke-width="1.8"/></svg>`;
           break;
         }
         case 'ly_flower': {
-          conceptBgSvg.innerHTML = `
-            <g stroke="${cfg.ink === '#374151' ? 'rgba(219,39,119,0.22)' : 'rgba(255,255,255,0.45)'}" stroke-width="2" fill="none">
-              <circle cx="70" cy="120" r="65"/><circle cx="380" cy="640" r="75"/>
-            </g>`;
+          conceptBgSvg.innerHTML = `<g stroke="${cfg.ink === '#374151' ? 'rgba(219,39,119,0.22)' : 'rgba(255,255,255,0.45)'}" stroke-width="2" fill="none"><circle cx="70" cy="120" r="65"/><circle cx="380" cy="640" r="75"/></g>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;letter-spacing:0.26em;color:${cfg.ink};">${title.toUpperCase()}</div>`;
           const fc = cfg.ink === '#374151' ? cfg.accent : cfg.ink;
-          boothFooter.innerHTML = `
-            <svg width="88" height="58" viewBox="0 0 88 58" fill="none">
-              <path d="M44 54 L44 32" stroke="${fc}" stroke-width="2" stroke-linecap="round"/>
-              <path d="M44 32 C30 24, 30 8, 44 14 C58 8, 58 24, 44 32 Z" stroke="${fc}" stroke-width="2"/>
-              <path d="M44 32 C22 32, 16 14, 32 14" stroke="${fc}" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M44 32 C66 32, 72 14, 56 14" stroke="${fc}" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>`;
+          boothFooter.innerHTML = `<svg width="88" height="58" viewBox="0 0 88 58" fill="none"><path d="M44 54 L44 32" stroke="${fc}" stroke-width="2" stroke-linecap="round"/><path d="M44 32 C30 24, 30 8, 44 14 C58 8, 58 24, 44 32 Z" stroke="${fc}" stroke-width="2"/><path d="M44 32 C22 32, 16 14, 32 14" stroke="${fc}" stroke-width="1.8" stroke-linecap="round"/><path d="M44 32 C66 32, 72 14, 56 14" stroke="${fc}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
           break;
         }
         case 'proof': {
-          conceptBgSvg.innerHTML = `
-            <rect x="10" y="10" width="420" height="740" fill="none" stroke="rgba(207,213,223,0.45)" stroke-width="1.4"/>
-            <line x1="220" y1="0" x2="220" y2="760" stroke="rgba(255,255,255,0.04)" stroke-width="44"/>`;
+          conceptBgSvg.innerHTML = `<rect x="10" y="10" width="420" height="740" fill="none" stroke="rgba(207,213,223,0.45)" stroke-width="1.4"/><line x1="220" y1="0" x2="220" y2="760" stroke="rgba(255,255,255,0.04)" stroke-width="44"/>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;letter-spacing:0.18em;color:${cfg.accent};">${title}</div>`;
-          boothFooter.innerHTML = `
-            <svg width="42" height="44" viewBox="0 0 42 44" fill="none">
-              <polygon points="4,4 18,12 18,36 4,40" fill="${cfg.accent}"/>
-              <polygon points="38,4 24,12 24,36 38,40" fill="${cfg.accent}"/>
-            </svg>`;
+          boothFooter.innerHTML = `<svg width="42" height="44" viewBox="0 0 42 44" fill="none"><polygon points="4,4 18,12 18,36 4,40" fill="${cfg.accent}"/><polygon points="38,4 24,12 24,36 38,40" fill="${cfg.accent}"/></svg>`;
           break;
         }
         case 'dynamite': {
-          conceptBgSvg.innerHTML = `
-            <path d="M -20 90 Q 120 20, 260 95 T 480 70" fill="none" stroke="#ff7b7b" stroke-width="26" opacity="0.85"/>
-            <path d="M -20 116 Q 120 46, 260 121 T 480 96" fill="none" stroke="#ffd166" stroke-width="26" opacity="0.85"/>
-            <path d="M -20 142 Q 120 72, 260 147 T 480 122" fill="none" stroke="#4ecdc4" stroke-width="26" opacity="0.85"/>
-            <path d="M36 45 L40 56 L51 60 L40 64 L36 75 L32 64 L21 60 L32 56 Z" fill="#ff7b7b"/>
-            <path d="M400 220 L404 231 L415 235 L404 239 L400 250 L396 239 L385 235 L396 231 Z" fill="#4ecdc4"/>`;
+          conceptBgSvg.innerHTML = `<path d="M -20 90 Q 120 20, 260 95 T 480 70" fill="none" stroke="#ff7b7b" stroke-width="26" opacity="0.85"/><path d="M -20 116 Q 120 46, 260 121 T 480 96" fill="none" stroke="#ffd166" stroke-width="26" opacity="0.85"/><path d="M -20 142 Q 120 72, 260 147 T 480 122" fill="none" stroke="#4ecdc4" stroke-width="26" opacity="0.85"/><path d="M36 45 L40 56 L51 60 L40 64 L36 75 L32 64 L21 60 L32 56 Z" fill="#ff7b7b"/>`;
           boothFooter.innerHTML = `<div style="font-family:'Shrikhand',cursive;font-size:2.1rem;color:${cfg.accent};text-shadow:3px 3px 0 #ffd166,5px 5px 0 #4ecdc4;">${title}</div>`;
           break;
         }
         case 'butter': {
-          conceptBgSvg.innerHTML = `
-            <path d="M0 0 H440 V42 Q395 66 365 36 Q330 78 290 38 Q245 72 205 34 Q160 80 120 38 Q75 68 35 36 Q15 54 0 40 Z" fill="rgba(255,255,255,0.45)"/>`;
-          boothFooter.innerHTML = `
-            <div style="display:flex;align-items:center;gap:10px;">
-              <svg width="34" height="32" viewBox="0 0 34 32" fill="none">
-                <path d="M17 30 C17 30 3 20 3 10 C3 5 7 2 12 4 C15 5 17 9 17 9 C17 9 19 5 22 4 C27 2 31 5 31 10 C31 20 17 30 17 30 Z" fill="${cfg.accent}"/>
-              </svg>
-              <span style="font-weight:900;font-size:1.7rem;letter-spacing:0.06em;color:${cfg.accent};">${title}</span>
-            </div>`;
+          conceptBgSvg.innerHTML = `<path d="M0 0 H440 V42 Q395 66 365 36 Q330 78 290 38 Q245 72 205 34 Q160 80 120 38 Q75 68 35 36 Q15 54 0 40 Z" fill="rgba(255,255,255,0.45)"/>`;
+          boothFooter.innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><svg width="34" height="32" viewBox="0 0 34 32" fill="none"><path d="M17 30 C17 30 3 20 3 10 C3 5 7 2 12 4 C15 5 17 9 17 9 C17 9 19 5 22 4 C27 2 31 5 31 10 C31 20 17 30 17 30 Z" fill="${cfg.accent}"/></svg><span style="font-weight:900;font-size:1.7rem;letter-spacing:0.06em;color:${cfg.accent};">${title}</span></div>`;
           break;
         }
         case 'ptd': {
-          conceptBgSvg.innerHTML = `
-            <circle cx="55" cy="80" r="24" fill="rgba(255,243,176,0.35)"/>
-            <circle cx="395" cy="170" r="18" fill="rgba(255,255,255,0.28)"/>
-            <circle cx="370" cy="670" r="32" fill="rgba(255,243,176,0.3)"/>
-            <path d="M40 660 L45 674 L59 679 L45 684 L40 698 L35 684 L21 679 L35 674 Z" fill="#fff3b0"/>`;
-          boothFooter.innerHTML = `<div style="font-weight:900;font-size:1.1rem;letter-spacing:0.14em;color:#fff3b0;text-shadow:0 2px 10px rgba(0,0,0,0.25);">${title.toUpperCase()}</div>`;
+          conceptBgSvg.innerHTML = `<circle cx="55" cy="80" r="24" fill="rgba(255,243,176,0.35)"/><circle cx="395" cy="170" r="18" fill="rgba(255,255,255,0.28)"/><circle cx="370" cy="670" r="32" fill="rgba(255,243,176,0.3)"/>`;
+          boothFooter.innerHTML = `<div style="font-weight:900;font-size:1.1rem;letter-spacing:0.14em;color:#fff3b0;">${title.toUpperCase()}</div>`;
           break;
         }
         case 'be': {
           conceptBgSvg.innerHTML = `<rect x="16" y="16" width="408" height="728" fill="none" stroke="rgba(31,41,55,0.18)" stroke-width="1"/>`;
-          boothFooter.innerHTML = `
-            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.3rem;font-weight:700;color:${cfg.ink};letter-spacing:0.08em;">${title}</div>`;
+          boothFooter.innerHTML = `<div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.3rem;font-weight:700;color:${cfg.ink};letter-spacing:0.08em;">${title}</div>`;
           break;
         }
         case 'taketwo': {
-          conceptBgSvg.innerHTML = `
-            <path d="M60 90 L63 99 L72 102 L63 105 L60 114 L57 105 L48 102 L57 99 Z" fill="#e9d5ff"/>
-            <path d="M380 150 L383 159 L392 162 L383 165 L380 174 L377 165 L368 162 L377 159 Z" fill="#e9d5ff"/>
-            <circle cx="220" cy="380" r="190" fill="none" stroke="rgba(233,213,255,0.15)" stroke-width="1.5"/>`;
+          conceptBgSvg.innerHTML = `<path d="M60 90 L63 99 L72 102 L63 105 L60 114 L57 105 L48 102 L57 99 Z" fill="#e9d5ff"/><circle cx="220" cy="380" r="190" fill="none" stroke="rgba(233,213,255,0.15)" stroke-width="1.5"/>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;letter-spacing:0.15em;color:#f3e8ff;">${title}</div>`;
-          boothFooter.innerHTML = `
-            <svg width="38" height="34" viewBox="0 0 38 34" fill="none">
-              <path d="M19 31 C19 31 3 20 3 10 C3 5 7 2 12 4 C16 5 19 10 19 10 C19 10 22 5 26 4 C31 2 35 5 35 10 C35 20 19 31 19 31 Z" fill="#c084fc"/>
-            </svg>`;
+          boothFooter.innerHTML = `<svg width="38" height="34" viewBox="0 0 38 34" fill="none"><path d="M19 31 C19 31 3 20 3 10 C3 5 7 2 12 4 C16 5 19 10 19 10 C19 10 22 5 26 4 C31 2 35 5 35 10 C35 20 19 31 19 31 Z" fill="#c084fc"/></svg>`;
           break;
         }
         case 'hyyh': {
-          conceptBgSvg.innerHTML = `
-            <g fill="rgba(255,255,255,0.65)">
-              <ellipse cx="65" cy="95" rx="10" ry="5" transform="rotate(-25 65 95)"/>
-              <ellipse cx="385" cy="140" rx="11" ry="5" transform="rotate(35 385 140)"/>
-              <ellipse cx="55" cy="630" rx="10" ry="5" transform="rotate(20 55 630)"/>
-            </g>`;
+          conceptBgSvg.innerHTML = `<g fill="rgba(255,255,255,0.65)"><ellipse cx="65" cy="95" rx="10" ry="5" transform="rotate(-25 65 95)"/><ellipse cx="385" cy="140" rx="11" ry="5" transform="rotate(35 385 140)"/></g>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;letter-spacing:0.2em;color:${cfg.ink};">${title}</div>`;
           boothFooter.innerHTML = `<div style="font-size:0.75rem;font-weight:700;letter-spacing:0.22em;color:${cfg.accent};">THE MOST BEAUTIFUL MOMENT IN LIFE</div>`;
           break;
         }
         case 'youngforever': {
-          conceptBgSvg.innerHTML = `
-            <g stroke="rgba(255,255,255,0.65)" stroke-width="1.8" fill="rgba(255,255,255,0.22)">
-              <ellipse cx="375" cy="110" rx="22" ry="28"/>
-              <rect x="369" y="142" width="12" height="8" rx="2"/>
-            </g>`;
+          conceptBgSvg.innerHTML = `<g stroke="rgba(255,255,255,0.65)" stroke-width="1.8" fill="rgba(255,255,255,0.22)"><ellipse cx="375" cy="110" rx="22" ry="28"/><rect x="369" y="142" width="12" height="8" rx="2"/></g>`;
           boothFooter.innerHTML = `<div style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;letter-spacing:0.18em;color:${cfg.ink};">${title.toUpperCase()}</div>`;
           break;
         }
         case 'darkwild': {
-          conceptBgSvg.innerHTML = `
-            <line x1="-20" y1="120" x2="460" y2="30" stroke="${cfg.accent}" stroke-width="6" opacity="0.75"/>
-            <line x1="-20" y1="680" x2="460" y2="590" stroke="${cfg.accent}" stroke-width="6" opacity="0.75"/>`;
+          conceptBgSvg.innerHTML = `<line x1="-20" y1="120" x2="460" y2="30" stroke="${cfg.accent}" stroke-width="6" opacity="0.75"/><line x1="-20" y1="680" x2="460" y2="590" stroke="${cfg.accent}" stroke-width="6" opacity="0.75"/>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-weight:900;font-size:1.45rem;letter-spacing:0.22em;color:${cfg.ink};">${title.toUpperCase()}</div>`;
           boothFooter.innerHTML = `<div style="font-weight:800;font-size:0.75rem;letter-spacing:0.35em;color:${cfg.accent};">DANGER · WAR OF HORMONE</div>`;
@@ -877,25 +938,18 @@
           conceptBgSvg.innerHTML = `<rect x="14" y="14" width="412" height="732" fill="none" stroke="rgba(253,164,175,0.45)" stroke-width="2" stroke-dasharray="10 6"/>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;letter-spacing:0.14em;color:${cfg.accent};">${title.toUpperCase()}</div>`;
-          boothFooter.innerHTML = `
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-              <path d="M18 3 L32 9 V19 C32 27 25 32 18 34 C11 32 4 27 4 19 V9 Z" stroke="${cfg.accent}" stroke-width="2"/>
-            </svg>`;
+          boothFooter.innerHTML = `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 3 L32 9 V19 C32 27 25 32 18 34 C11 32 4 27 4 19 V9 Z" stroke="${cfg.accent}" stroke-width="2"/></svg>`;
           break;
         }
         case 'orul82': {
-          conceptBgSvg.innerHTML = `
-            <polygon points="220,18 425,150 15,150" fill="none" stroke="rgba(225,29,72,0.12)" stroke-width="8"/>
-            <polygon points="220,742 425,610 15,610" fill="none" stroke="rgba(15,23,42,0.1)" stroke-width="8"/>`;
+          conceptBgSvg.innerHTML = `<polygon points="220,18 425,150 15,150" fill="none" stroke="rgba(225,29,72,0.12)" stroke-width="8"/><polygon points="220,742 425,610 15,610" fill="none" stroke="rgba(15,23,42,0.1)" stroke-width="8"/>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-weight:900;font-size:1.65rem;letter-spacing:0.12em;color:${cfg.accent};">${title}</div>`;
           boothFooter.innerHTML = `<div style="font-weight:800;font-size:0.75rem;letter-spacing:0.28em;color:${cfg.ink};">N.O · WE ON</div>`;
           break;
         }
         case 'cool4skool': {
-          conceptBgSvg.innerHTML = `
-            <rect x="10" y="10" width="420" height="740" fill="none" stroke="${cfg.accent}" stroke-width="3"/>
-            <rect x="18" y="18" width="404" height="724" fill="none" stroke="rgba(234,179,8,0.35)" stroke-width="1"/>`;
+          conceptBgSvg.innerHTML = `<rect x="10" y="10" width="420" height="740" fill="none" stroke="${cfg.accent}" stroke-width="3"/><rect x="18" y="18" width="404" height="724" fill="none" stroke="rgba(234,179,8,0.35)" stroke-width="1"/>`;
           boothHeader.className = 'booth-header visible';
           boothHeader.innerHTML = `<div style="font-weight:900;font-size:1.4rem;letter-spacing:0.18em;color:${cfg.accent};">${title.toUpperCase()}</div>`;
           boothFooter.innerHTML = `<div style="font-weight:800;font-size:0.72rem;letter-spacing:0.32em;color:${cfg.ink};">NO MORE DREAM · 2013</div>`;
@@ -931,6 +985,8 @@
         }
 
         slot.addEventListener('click', () => {
+          state.selectedStickerId = null;
+          renderPlacedStickers();
           state.targetSlot = i;
           singleFileInput.click();
         });
@@ -938,6 +994,399 @@
       }
     }
 
+    /* ======================================================
+       STICKER GENERATOR & INTERACTIVE EDITOR
+       ====================================================== */
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+
+    function drawHeartPath(ctx, cx, cy, r) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + r * 0.88);
+      ctx.bezierCurveTo(cx - r * 1.15, cy + r * 0.25, cx - r * 1.15, cy - r * 0.85, cx, cy - r * 0.35);
+      ctx.bezierCurveTo(cx + r * 1.15, cy - r * 0.85, cx + r * 1.15, cy + r * 0.25, cx, cy + r * 0.88);
+      ctx.closePath();
+    }
+
+    function drawStarPath(ctx, cx, cy, outerR, innerR, points = 5) {
+      ctx.beginPath();
+      for (let i = 0; i < points * 2; i++) {
+        const rad = i % 2 === 0 ? outerR : innerR;
+        const ang = (i * Math.PI) / points - Math.PI / 2;
+        const x = cx + Math.cos(ang) * rad;
+        const y = cy + Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+
+    function drawImageCover(ctx, img, x, y, w, h) {
+      const ir = img.width / img.height, br = w / h;
+      let sx, sy, sw, sh;
+      if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
+      else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    // Build crisp PNG data URL from any uploaded image with shape + die-cut border + BG knockout
+    function createPhotoStickerDataURL(img, shape, whiteBorder, bgThreshold) {
+      const S = 360, P = 28, inner = S - P * 2, C = S / 2, R = inner / 2;
+      const out = document.createElement('canvas');
+      out.width = S; out.height = S;
+      const ctx = out.getContext('2d');
+
+      // Step 1: Prepare optional white-background knock-out
+      const proc = document.createElement('canvas');
+      proc.width = inner; proc.height = inner;
+      const pCtx = proc.getContext('2d');
+
+      if (shape === 'original') {
+        const scale = Math.min(inner / img.width, inner / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        pCtx.drawImage(img, (inner - dw) / 2, (inner - dh) / 2, dw, dh);
+      } else {
+        drawImageCover(pCtx, img, 0, 0, inner, inner);
+      }
+
+      if (bgThreshold > 0) {
+        const imgData = pCtx.getImageData(0, 0, inner, inner);
+        const d = imgData.data;
+        const cut = 255 - bgThreshold;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i] >= cut && d[i + 1] >= cut && d[i + 2] >= cut) {
+            d[i + 3] = 0;
+          }
+        }
+        pCtx.putImageData(imgData, 0, 0);
+      }
+
+      if (shape === 'original') {
+        if (whiteBorder) {
+          const sil = document.createElement('canvas');
+          sil.width = inner; sil.height = inner;
+          const sCtx = sil.getContext('2d');
+          sCtx.drawImage(proc, 0, 0);
+          sCtx.globalCompositeOperation = 'source-in';
+          sCtx.fillStyle = '#ffffff';
+          sCtx.fillRect(0, 0, inner, inner);
+
+          for (let a = 0; a < Math.PI * 2; a += Math.PI / 8) {
+            ctx.drawImage(sil, P + Math.cos(a) * 11, P + Math.sin(a) * 11);
+          }
+        }
+        ctx.drawImage(proc, P, P);
+      } else {
+        const applyShape = () => {
+          if (shape === 'circle') { ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); }
+          else if (shape === 'heart') { drawHeartPath(ctx, C, C, R); }
+          else if (shape === 'star') { drawStarPath(ctx, C, C, R, R * 0.48, 5); }
+          else { drawRoundedRectPath(ctx, P, P, inner, inner, 44); }
+        };
+
+        if (whiteBorder) {
+          ctx.save();
+          applyShape();
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        applyShape();
+        ctx.clip();
+        ctx.drawImage(proc, P, P);
+        ctx.restore();
+      }
+
+      return out.toDataURL('image/png');
+    }
+
+    // Generate built-in BTS / K-booth preset die-cut stickers
+    function generatePresetStickers() {
+      const makeEmojiSticker = (emoji) => {
+        const S = 180;
+        const c = document.createElement('canvas'); c.width = S; c.height = S;
+        const ctx = c.getContext('2d');
+        ctx.font = '106px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        // Thick white sticker contour
+        ctx.lineWidth = 18; ctx.lineJoin = 'round'; ctx.strokeStyle = '#ffffff';
+        ctx.strokeText(emoji, S / 2, S / 2 + 6);
+        ctx.fillText(emoji, S / 2, S / 2 + 6);
+        return c.toDataURL('image/png');
+      };
+
+      const makeVectorSticker = (drawFn) => {
+        const S = 180;
+        const c = document.createElement('canvas'); c.width = S; c.height = S;
+        const ctx = c.getContext('2d');
+        drawFn(ctx, S);
+        return c.toDataURL('image/png');
+      };
+
+      const presets = [
+        // ARMY Purple Heart
+        makeVectorSticker((ctx, S) => {
+          drawHeartPath(ctx, S/2, S/2 + 4, 58);
+          ctx.lineWidth = 18; ctx.lineJoin = 'round'; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+          const g = ctx.createLinearGradient(0, 30, S, S - 30);
+          g.addColorStop(0, '#c084fc'); g.addColorStop(1, '#7e22ce');
+          ctx.fillStyle = g; ctx.fill();
+        }),
+        // ARMY Bomb Lightstick
+        makeVectorSticker((ctx, S) => {
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          // White outline
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 22;
+          ctx.beginPath(); ctx.arc(S/2, 68, 38, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(S/2, 102); ctx.lineTo(S/2, 152); ctx.stroke();
+          // Handle
+          ctx.fillStyle = '#1f2937'; ctx.fillRect(S/2 - 10, 96, 20, 56);
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(S/2 - 10, 106, 20, 8);
+          // Globe
+          ctx.beginPath(); ctx.arc(S/2, 68, 36, 0, Math.PI * 2);
+          ctx.fillStyle = '#f8fafc'; ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = '#334155'; ctx.stroke();
+          ctx.beginPath(); ctx.arc(S/2 - 10, 56, 8, 0, Math.PI * 2); ctx.fillStyle = '#c084fc'; ctx.fill();
+        }),
+        // ARIRANG Red Emblem Sticker
+        makeVectorSticker((ctx, S) => {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(S/2, S/2, 74, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#161616';
+          ctx.beginPath(); ctx.arc(S/2, S/2, 64, 0, Math.PI*2); ctx.fill();
+          drawArirangEmblem(ctx, S/2, S/2, 16, '#ef2b2d', '#161616');
+        }),
+        // LY Single-Line Flower Sticker
+        makeVectorSticker((ctx, S) => {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(S/2, S/2, 72, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(S/2, 138); ctx.lineTo(S/2, 86); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(S/2, 86); ctx.bezierCurveTo(S/2-34, 68, S/2-34, 34, S/2, 48); ctx.bezierCurveTo(S/2+34, 34, S/2+34, 68, S/2, 86); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(S/2, 86); ctx.bezierCurveTo(S/2-50, 86, S/2-56, 52, S/2-24, 54); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(S/2, 86); ctx.bezierCurveTo(S/2+50, 86, S/2+56, 52, S/2+24, 54); ctx.stroke();
+        }),
+        // Butter Heart
+        makeVectorSticker((ctx, S) => {
+          drawHeartPath(ctx, S/2, S/2 + 4, 58);
+          ctx.lineWidth = 18; ctx.lineJoin = 'round'; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+          ctx.fillStyle = '#ffdf2b'; ctx.fill();
+          ctx.lineWidth = 5; ctx.strokeStyle = '#141414'; ctx.stroke();
+        }),
+        // Disco Sparkle
+        makeVectorSticker((ctx, S) => {
+          drawStar(ctx, S/2, S/2, 62, '#ffffff');
+          drawStar(ctx, S/2, S/2, 48, '#ffd166');
+        }),
+        makeEmojiSticker('✨'),
+        makeEmojiSticker('👑'),
+        makeEmojiSticker('🕶️'),
+        makeEmojiSticker('🐰'),
+        makeEmojiSticker('🐻'),
+        makeEmojiSticker('🐱'),
+        makeEmojiSticker('🎵'),
+        makeEmojiSticker('💋'),
+        makeEmojiSticker('🦋'),
+        makeEmojiSticker('🎀'),
+        makeEmojiSticker('📸'),
+        makeEmojiSticker('🔥')
+      ];
+
+      state.trayStickers = presets;
+      renderStickerTray();
+    }
+
+    function renderStickerTray() {
+      stickerTray.innerHTML = '';
+      state.trayStickers.forEach((src) => {
+        const chip = document.createElement('button');
+        chip.className = 'sticker-chip';
+        chip.title = 'Click to add sticker to frame';
+        chip.innerHTML = `<img src="${src}" alt="sticker"/>`;
+        chip.addEventListener('click', () => addStickerToFrame(src));
+        stickerTray.appendChild(chip);
+      });
+    }
+
+    function addStickerToFrame(src) {
+      const id = 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      // Slight offset so multiple added stickers don't stack invisibly
+      const offset = (state.placedStickers.length % 5) * 0.04;
+      state.placedStickers.push({
+        id,
+        src,
+        xPct: 0.5 + (offset - 0.08),
+        yPct: 0.45 + (offset - 0.08),
+        sizePct: 0.18,
+        rotation: 0
+      });
+      state.selectedStickerId = id;
+      renderPlacedStickers();
+    }
+
+    function renderPlacedStickers() {
+      stickerLayer.innerHTML = '';
+      let activeSticker = null;
+
+      state.placedStickers.forEach(stk => {
+        const isSel = stk.id === state.selectedStickerId;
+        if (isSel) activeSticker = stk;
+
+        const el = document.createElement('div');
+        el.className = `placed-sticker ${isSel ? 'selected' : ''}`;
+        el.style.left = `${stk.xPct * 100}%`;
+        el.style.top = `${stk.yPct * 100}%`;
+        el.style.width = `${stk.sizePct * 100}%`;
+        el.style.transform = `translate(-50%, -50%) rotate(${stk.rotation}deg)`;
+
+        const img = document.createElement('img');
+        img.src = stk.src;
+        el.appendChild(img);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'sticker-del-btn';
+        delBtn.textContent = '×';
+        delBtn.addEventListener('pointerdown', e => e.stopPropagation());
+        delBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          state.placedStickers = state.placedStickers.filter(s => s.id !== stk.id);
+          if (state.selectedStickerId === stk.id) state.selectedStickerId = null;
+          renderPlacedStickers();
+        });
+        el.appendChild(delBtn);
+
+        // Pointer drag logic (works for mouse & touch)
+        el.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          state.selectedStickerId = stk.id;
+          // Bring to front
+          state.placedStickers = state.placedStickers.filter(s => s.id !== stk.id);
+          state.placedStickers.push(stk);
+          renderPlacedStickers();
+
+          const rect = boothFrame.getBoundingClientRect();
+          const startX = e.clientX, startY = e.clientY;
+          const origXPct = stk.xPct, origYPct = stk.yPct;
+
+          const onMove = (ev) => {
+            const dx = (ev.clientX - startX) / rect.width;
+            const dy = (ev.clientY - startY) / rect.height;
+            stk.xPct = Math.max(0.04, Math.min(0.96, origXPct + dx));
+            stk.yPct = Math.max(0.04, Math.min(0.96, origYPct + dy));
+            const target = stickerLayer.querySelector(`.placed-sticker.selected`);
+            if (target) {
+              target.style.left = `${stk.xPct * 100}%`;
+              target.style.top = `${stk.yPct * 100}%`;
+            }
+          };
+
+          const onUp = () => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+          };
+
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        });
+
+        stickerLayer.appendChild(el);
+      });
+
+      if (activeSticker) {
+        stickerInspector.classList.add('visible');
+        stickerSizeSlider.value = Math.round(activeSticker.sizePct * 100);
+        stickerRotateSlider.value = activeSticker.rotation;
+      } else {
+        stickerInspector.classList.remove('visible');
+      }
+    }
+
+    // Sticker Shape & Photo Upload to Sticker
+    document.querySelectorAll('#stickerShapePills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stickerShapePills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.stickerShape = btn.dataset.shape;
+      });
+    });
+
+    stickerBgThreshold.addEventListener('input', () => {
+      bgThreshVal.textContent = stickerBgThreshold.value;
+    });
+
+    btnCreatePhotoSticker.addEventListener('click', () => stickerFileInput.click());
+
+    stickerFileInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files);
+      for (const file of files) {
+        const dataUrl = await readFileAsDataURL(file);
+        const img = await loadImage(dataUrl);
+        const stickerUrl = createPhotoStickerDataURL(
+          img,
+          state.stickerShape,
+          stickerWhiteBorder.checked,
+          parseInt(stickerBgThreshold.value, 10)
+        );
+        state.trayStickers.unshift(stickerUrl);
+        addStickerToFrame(stickerUrl);
+      }
+      renderStickerTray();
+      stickerFileInput.value = '';
+    });
+
+    // Selected Sticker Controls
+    stickerSizeSlider.addEventListener('input', () => {
+      const stk = state.placedStickers.find(s => s.id === state.selectedStickerId);
+      if (!stk) return;
+      stk.sizePct = parseInt(stickerSizeSlider.value, 10) / 100;
+      const el = stickerLayer.querySelector('.placed-sticker.selected');
+      if (el) el.style.width = `${stk.sizePct * 100}%`;
+    });
+
+    stickerRotateSlider.addEventListener('input', () => {
+      const stk = state.placedStickers.find(s => s.id === state.selectedStickerId);
+      if (!stk) return;
+      stk.rotation = parseInt(stickerRotateSlider.value, 10);
+      const el = stickerLayer.querySelector('.placed-sticker.selected');
+      if (el) el.style.transform = `translate(-50%, -50%) rotate(${stk.rotation}deg)`;
+    });
+
+    btnDupSticker.addEventListener('click', () => {
+      const stk = state.placedStickers.find(s => s.id === state.selectedStickerId);
+      if (!stk) return;
+      const id = 'stk_' + Date.now();
+      state.placedStickers.push({
+        ...stk,
+        id,
+        xPct: Math.min(0.92, stk.xPct + 0.06),
+        yPct: Math.min(0.92, stk.yPct + 0.06)
+      });
+      state.selectedStickerId = id;
+      renderPlacedStickers();
+    });
+
+    btnDelSticker.addEventListener('click', () => {
+      state.placedStickers = state.placedStickers.filter(s => s.id !== state.selectedStickerId);
+      state.selectedStickerId = null;
+      renderPlacedStickers();
+    });
+
+    btnDeselectSticker.addEventListener('click', () => {
+      state.selectedStickerId = null;
+      renderPlacedStickers();
+    });
+
+    /* --- Layout, Filter, Camera --- */
     document.querySelectorAll('#layoutPills .pill-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#layoutPills .pill-btn').forEach(b => b.classList.remove('active'));
@@ -958,18 +1407,13 @@
     });
 
     [inputTitle, customTemplateStyle, customBg, customAccent].forEach(el => {
-      el.addEventListener('input', () => {
-        renderConceptPreview();
-        renderGrid();
-      });
+      el.addEventListener('input', () => { renderConceptPreview(); renderGrid(); });
     });
 
-    /* Camera & Shutter */
     function playShutterSound() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(900, ctx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.06);
@@ -1027,13 +1471,8 @@
         countdownText.style.opacity = '1';
         const timer = setInterval(() => {
           count--;
-          if (count <= 0) {
-            clearInterval(timer);
-            countdownText.style.opacity = '0';
-            resolve();
-          } else {
-            countdownText.textContent = count;
-          }
+          if (count <= 0) { clearInterval(timer); countdownText.style.opacity = '0'; resolve(); }
+          else countdownText.textContent = count;
         }, 750);
       });
     }
@@ -1087,6 +1526,10 @@
       });
     }
 
+    function loadImage(src) {
+      return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+    }
+
     btnUploadBatch.addEventListener('click', () => batchFileInput.click());
     batchFileInput.addEventListener('change', async e => {
       const files = Array.from(e.target.files).slice(0, LAYOUT_COUNTS[state.layout]);
@@ -1105,7 +1548,7 @@
 
     btnClearAll.addEventListener('click', () => { state.photos.fill(null); renderGrid(); });
 
-    /* High-Res PNG Export */
+    /* --- High-Res PNG Export (Frame + Photos + Stickers) --- */
     function getCanvasFilterString(f) {
       return ({
         kflash: 'contrast(1.18) brightness(1.06) saturate(1.12) sepia(0.06)',
@@ -1113,24 +1556,6 @@
         mono: 'grayscale(1) contrast(1.28) brightness(1.02)',
         peach: 'contrast(1.04) brightness(1.08) saturate(1.14) hue-rotate(-5deg)'
       })[f] || 'none';
-    }
-
-    function drawRoundedRectPath(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function drawImageCover(ctx, img, x, y, w, h) {
-      const ir = img.width / img.height, br = w / h;
-      let sx, sy, sw, sh;
-      if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
-      else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
-      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     }
 
     function drawArirangEmblem(ctx, cx, cy, r, color, bgColor) {
@@ -1163,10 +1588,6 @@
       ctx.closePath(); ctx.fill(); ctx.restore();
     }
 
-    function loadImage(src) {
-      return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-    }
-
     btnDownload.addEventListener('click', async () => {
       const cfg = getActiveConfig();
       const title = inputTitle.value.trim() || cfg.title;
@@ -1176,7 +1597,7 @@
       const W = 1080, H = state.layout === '1x4' ? 2040 : 1880;
       canvas.width = W; canvas.height = H;
 
-      // 1. Background Gradient / Solid
+      // 1. Background
       const bgGrad = ctx.createLinearGradient(0, 0, W, H);
       bgGrad.addColorStop(0, cfg.bgStops[0]);
       bgGrad.addColorStop(1, cfg.bgStops[1]);
@@ -1218,30 +1639,25 @@
         ctx.quadraticCurveTo(260, 190, 120, 100);
         ctx.lineTo(0, 120); ctx.closePath(); ctx.fill(); ctx.restore();
       } else if (cfg.template === 'proof' || cfg.template === 'cool4skool' || cfg.template === 'skoolluv') {
-        ctx.save();
-        ctx.strokeStyle = cfg.accent; ctx.globalAlpha = 0.55; ctx.lineWidth = 5;
-        ctx.strokeRect(26, 26, W - 52, H - 52);
-        ctx.restore();
+        ctx.save(); ctx.strokeStyle = cfg.accent; ctx.globalAlpha = 0.55; ctx.lineWidth = 5;
+        ctx.strokeRect(26, 26, W - 52, H - 52); ctx.restore();
       } else if (cfg.template === 'mots7') {
         ctx.save(); ctx.strokeStyle = 'rgba(29,78,216,0.12)'; ctx.lineWidth = 72;
-        ctx.beginPath(); ctx.moveTo(100, 80); ctx.lineTo(980, 80); ctx.lineTo(500, H - 80); ctx.stroke();
-        ctx.restore();
+        ctx.beginPath(); ctx.moveTo(100, 80); ctx.lineTo(980, 80); ctx.lineTo(500, H - 80); ctx.stroke(); ctx.restore();
       } else if (cfg.template === 'darkwild') {
         ctx.save(); ctx.strokeStyle = cfg.accent; ctx.lineWidth = 14; ctx.globalAlpha = 0.75;
         ctx.beginPath(); ctx.moveTo(-20, 260); ctx.lineTo(W + 20, 90); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(-20, H - 140); ctx.lineTo(W + 20, H - 310); ctx.stroke();
-        ctx.restore();
+        ctx.beginPath(); ctx.moveTo(-20, H - 140); ctx.lineTo(W + 20, H - 310); ctx.stroke(); ctx.restore();
       }
 
-      // 3. Header Typography (if applicable)
+      // 3. Header
       let topY = 74;
       ctx.textAlign = 'center';
       const hasHeader = ['persona','mots7','wings','ly_flower','proof','taketwo','hyyh','darkwild','skoolluv','orul82','cool4skool'].includes(cfg.template);
       if (hasHeader) {
         ctx.fillStyle = cfg.template === 'ly_flower' && cfg.ink !== '#374151' ? '#ffffff' : (cfg.template === 'proof' || cfg.template === 'skoolluv' || cfg.template === 'cool4skool' || cfg.template === 'orul82' ? cfg.accent : cfg.ink);
         ctx.font = (cfg.template === 'darkwild' || cfg.template === 'orul82' || cfg.template === 'cool4skool')
-          ? '900 44px Montserrat, sans-serif'
-          : '700 52px "Cormorant Garamond", serif';
+          ? '900 44px Montserrat, sans-serif' : '700 52px "Cormorant Garamond", serif';
         if (cfg.template === 'persona' || cfg.template === 'mots7') {
           ctx.font = '700 22px Montserrat, sans-serif';
           ctx.fillText('M A P   O F   T H E   S O U L', W / 2, 74);
@@ -1249,9 +1665,7 @@
             ctx.font = '700 62px "Cormorant Garamond", serif';
             ctx.fillText(title.toUpperCase(), W / 2, 134);
             topY = 172;
-          } else {
-            topY = 120;
-          }
+          } else topY = 120;
         } else {
           ctx.fillText(title.toUpperCase(), W / 2, 118);
           topY = 158;
@@ -1336,15 +1750,35 @@
         ctx.fillText(title.toUpperCase(), W / 2, footerY);
       }
 
+      // 6. Render All Placed Stickers
+      for (const stk of state.placedStickers) {
+        const sImg = await loadImage(stk.src);
+        const sw = stk.sizePct * W;
+        const sh = sw * (sImg.height / sImg.width);
+        const sx = stk.xPct * W;
+        const sy = stk.yPct * H;
+
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate((stk.rotation * Math.PI) / 180);
+        ctx.shadowColor = 'rgba(0,0,0,0.32)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 6;
+        ctx.drawImage(sImg, -sw / 2, -sh / 2, sw, sh);
+        ctx.restore();
+      }
+
       const link = document.createElement('a');
       link.download = `bts-${state.era}-photobooth.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     });
 
+    // Init
     buildEraButtons();
     renderConceptPreview();
     renderGrid();
+    generatePresetStickers();
   </script>
 </body>
 </html>
