@@ -126,7 +126,7 @@
       flex: 1; min-width: 56px; padding: 8px 7px;
       border-radius: 8px; border: 1px solid #2e2e3a;
       background: #21212a; color: var(--text-muted);
-      font-family: inherit; font-size: 0.71rem; font-weight: 700;
+      font-family: inherit; font-size: 0.7rem; font-weight: 700;
       cursor: pointer; transition: all 0.15s;
     }
     .pill-btn.active { background: var(--text-main); color: #111; border-color: var(--text-main); }
@@ -185,60 +185,33 @@
 
     /* Sticker Generator Section */
     .sticker-box {
-      background: #121217;
-      border: 1px solid #282833;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: #121217; border: 1px solid #282833; border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
     }
-
     .sticker-tray {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      max-height: 150px;
-      overflow-y: auto;
-      padding: 2px;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
+      max-height: 150px; overflow-y: auto; padding: 2px;
     }
-
     .sticker-tray::-webkit-scrollbar { width: 4px; }
     .sticker-tray::-webkit-scrollbar-thumb { background: #343444; border-radius: 4px; }
 
     .sticker-chip {
-      aspect-ratio: 1;
-      background: #1e1e26;
-      border: 1px solid #2f2f3c;
-      border-radius: 9px;
-      padding: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      aspect-ratio: 1; background: #1e1e26; border: 1px solid #2f2f3c; border-radius: 9px;
+      padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;
       transition: transform 0.12s, border-color 0.15s;
     }
     .sticker-chip:hover { transform: scale(1.07); border-color: var(--accent); }
     .sticker-chip img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 
     .slider-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.7rem; color: var(--text-muted); font-weight: 600;
     }
     .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
 
     .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 0.71rem; color: var(--text-muted); font-weight: 600;
     }
 
     /* Preview Stage */
@@ -278,10 +251,21 @@
     }
     .slot-badge {
       position: absolute; bottom: 5px; right: 5px;
-      background: rgba(0,0,0,0.68); color: #fff; font-size: 0.58rem; font-weight: 700;
+      background: rgba(0,0,0,0.68); color: #fff; font-size: 0.56rem; font-weight: 700;
       padding: 2px 5px; border-radius: 4px; opacity: 0; transition: opacity 0.15s;
     }
     .photo-slot:hover .slot-badge { opacity: 1; }
+
+    .slot-bw-btn {
+      position: absolute; top: 5px; left: 5px; z-index: 3;
+      background: rgba(0, 0, 0, 0.72); color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      font-family: inherit; font-size: 0.54rem; font-weight: 800;
+      padding: 2px 6px; border-radius: 999px; cursor: pointer;
+      letter-spacing: 0.04em; opacity: 0.88; transition: transform 0.12s, background 0.15s;
+    }
+    .slot-bw-btn:hover { opacity: 1; transform: scale(1.06); background: #000; }
+    .slot-bw-btn.is-bw { background: #ffffff; color: #111111; border-color: #111111; }
 
     .booth-footer {
       position: relative; z-index: 2; margin-top: 20px;
@@ -290,79 +274,44 @@
     }
 
     /* Placed Stickers Overlay Layer */
-    .sticker-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 8;
-      pointer-events: none;
-    }
-
+    .sticker-layer { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
     .placed-sticker {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      cursor: grab;
-      pointer-events: auto;
-      touch-action: none;
-      user-select: none;
+      position: absolute; transform: translate(-50%, -50%);
+      cursor: grab; pointer-events: auto; touch-action: none; user-select: none;
     }
-
     .placed-sticker:active { cursor: grabbing; }
-
     .placed-sticker img {
-      width: 100%;
-      height: auto;
-      display: block;
-      pointer-events: none;
+      width: 100%; height: auto; display: block; pointer-events: none;
       filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
     }
-
     .placed-sticker.selected {
       outline: 2px dashed rgba(255, 255, 255, 0.92);
-      outline-offset: 3px;
-      border-radius: 8px;
+      outline-offset: 3px; border-radius: 8px;
     }
-
     .sticker-del-btn {
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      background: #ef2b2d;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 900;
-      line-height: 1;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      position: absolute; top: -10px; right: -10px; width: 22px; height: 22px;
+      border-radius: 50%; border: 2px solid #fff; background: #ef2b2d; color: #fff;
+      font-size: 13px; font-weight: 900; line-height: 1;
+      display: none; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.5);
     }
-
     .placed-sticker.selected .sticker-del-btn { display: flex; }
 
-    /* Selected Sticker Inspector Bar */
     .sticker-inspector {
-      width: 100%;
-      max-width: 440px;
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: none;
-      flex-direction: column;
-      gap: 9px;
+      width: 100%; max-width: 440px;
+      background: var(--panel-bg); border: 1px solid var(--panel-border);
+      border-radius: 14px; padding: 12px 14px;
+      display: none; flex-direction: column; gap: 9px;
     }
     .sticker-inspector.visible { display: flex; }
 
+    /* Live Photo Filters */
+    .filter-normal { filter: none; }
     .filter-kflash { filter: contrast(1.18) brightness(1.06) saturate(1.12) sepia(0.06); }
-    .filter-film { filter: contrast(1.06) brightness(1.04) saturate(0.95) sepia(0.14); }
-    .filter-mono { filter: grayscale(1) contrast(1.28) brightness(1.02); }
     .filter-peach { filter: contrast(1.04) brightness(1.08) saturate(1.14) hue-rotate(-5deg); }
-    .filter-none { filter: none; }
+    .filter-film { filter: contrast(1.06) brightness(1.04) saturate(0.95) sepia(0.14); }
+    .filter-bw { filter: grayscale(1) contrast(1.18) brightness(1.04); }
+    .filter-noir { filter: grayscale(1) contrast(1.48) brightness(0.95); }
   </style>
 </head>
 <body>
@@ -374,7 +323,7 @@
       <h1>BTS All-Eras &amp; Sticker Photo Booth</h1>
     </div>
     <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">
-      2013 – 2026 Era Concepts + Custom Photo-to-Sticker Maker
+      Normal &amp; Black &amp; White Filters · Custom Stickers
     </div>
   </header>
 
@@ -422,11 +371,12 @@
           <button class="pill-btn" data-layout="1x4">1×4 Strip</button>
         </div>
         <div class="pill-row" id="filterPills">
+          <button class="pill-btn" data-filter="normal">Normal</button>
           <button class="pill-btn active" data-filter="kflash">K-Flash</button>
           <button class="pill-btn" data-filter="peach">Peach</button>
           <button class="pill-btn" data-filter="film">Retro</button>
-          <button class="pill-btn" data-filter="mono">B&amp;W</button>
-          <button class="pill-btn" data-filter="none">Raw</button>
+          <button class="pill-btn" data-filter="bw">B&amp;W</button>
+          <button class="pill-btn" data-filter="noir">Noir B&amp;W</button>
         </div>
       </div>
 
@@ -485,9 +435,12 @@
           <div class="toggle-row">
             <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
               <input type="checkbox" id="stickerWhiteBorder" checked style="accent-color:var(--accent);" />
-              White Die-Cut Border
+              White Border
             </label>
-            <span style="font-size:0.66rem; color:#7c7c8d;">Auto cutout</span>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="stickerBW" style="accent-color:var(--accent);" />
+              B&amp;W Sticker
+            </label>
           </div>
           <div class="slider-row">
             <span>Remove White BG</span>
@@ -538,7 +491,7 @@
       </div>
 
       <p class="stage-hint">
-        Tip: Click any photo slot to upload/replace a photo. Drag stickers anywhere on the frame!
+        Tip: Use the <b>B&amp;W / Color</b> pill on any cut to mix normal color &amp; black-and-white photos!
       </p>
     </section>
   </main>
@@ -567,7 +520,7 @@
         swatch: 'linear-gradient(135deg,#0b0b0d 50%,#cfd5df 50%)',
         template: 'proof', bg: 'linear-gradient(180deg,#09090b 0%,#141418 50%,#09090b 100%)', bgStops: ['#09090b','#141418'],
         accent: '#cfd5df', ink: '#e5e7eb', radius: 0, border: '1px solid rgba(207,213,223,0.45)',
-        emptyColor: 'rgba(207,213,223,0.45)', title: 'Proof', filter: 'mono'
+        emptyColor: 'rgba(207,213,223,0.45)', title: 'Proof', filter: 'noir'
       },
       ptd: {
         name: 'Permission to Dance', sub: '2021 · Sunset Pop', chap: 'recent',
@@ -623,7 +576,7 @@
         swatch: 'linear-gradient(135deg,#090b14 55%,#818cf8 55%)',
         template: 'ly_flower', bg: 'linear-gradient(160deg,#08090f 0%,#131629 100%)', bgStops: ['#08090f','#131629'],
         accent: '#a5b4fc', ink: '#e0e7ff', radius: 2, border: '1.5px solid rgba(165,180,252,0.5)',
-        emptyColor: 'rgba(224,231,255,0.45)', title: 'LOVE YOURSELF 轉', filter: 'mono'
+        emptyColor: 'rgba(224,231,255,0.45)', title: 'LOVE YOURSELF 轉', filter: 'bw'
       },
       ly_her: {
         name: "LY 承 'Her'", sub: '2017 · Pure Blossom', chap: 'ly',
@@ -637,7 +590,7 @@
         swatch: 'linear-gradient(135deg,#0f1419 50%,#6ee7b7 50%)',
         template: 'wings', bg: 'linear-gradient(170deg,#0b0e12 0%,#151c24 100%)', bgStops: ['#0b0e12','#151c24'],
         accent: '#cbd5e1', ink: '#f1f5f9', radius: 0, border: '1px solid rgba(203,213,225,0.35)',
-        emptyColor: 'rgba(203,213,225,0.4)', title: 'WINGS', filter: 'mono'
+        emptyColor: 'rgba(203,213,225,0.4)', title: 'WINGS', filter: 'noir'
       },
       youngforever: {
         name: 'Young Forever', sub: '2016 · Dusk Balloon', chap: 'hyyh',
@@ -686,7 +639,7 @@
         swatch: 'conic-gradient(#ef2b2d,#f59e0b,#10b981,#3b82f6,#ef2b2d)',
         template: 'arirang', bg: '#24153d', bgStops: ['#24153d','#24153d'],
         accent: '#a855f7', ink: '#ffffff', radius: 8, border: '2px solid rgba(255,255,255,0.45)',
-        emptyColor: 'rgba(255,255,255,0.55)', title: 'MY ERA', filter: 'kflash'
+        emptyColor: 'rgba(255,255,255,0.55)', title: 'MY ERA', filter: 'normal'
       }
     };
 
@@ -698,6 +651,7 @@
       layout: '3x3',
       filter: 'kflash',
       photos: new Array(9).fill(null),
+      slotFilters: new Array(9).fill(null), // per-slot override ('bw' or 'normal')
       mirror: true,
       stream: null,
       isBursting: false,
@@ -737,11 +691,11 @@
     const batchFileInput = document.getElementById('batchFileInput');
     const singleFileInput = document.getElementById('singleFileInput');
 
-    // Sticker DOM
     const stickerTray = document.getElementById('stickerTray');
     const stickerFileInput = document.getElementById('stickerFileInput');
     const btnCreatePhotoSticker = document.getElementById('btnCreatePhotoSticker');
     const stickerWhiteBorder = document.getElementById('stickerWhiteBorder');
+    const stickerBW = document.getElementById('stickerBW');
     const stickerBgThreshold = document.getElementById('stickerBgThreshold');
     const bgThreshVal = document.getElementById('bgThreshVal');
     const stickerInspector = document.getElementById('stickerInspector');
@@ -783,6 +737,7 @@
       const cfg = ERAS[key];
       inputTitle.value = cfg.title;
       state.filter = cfg.filter;
+      state.slotFilters.fill(null);
       document.querySelectorAll('#filterPills .pill-btn').forEach(p => {
         p.classList.toggle('active', p.dataset.filter === state.filter);
       });
@@ -958,6 +913,10 @@
       }
     }
 
+    function getEffectiveSlotFilter(i) {
+      return state.slotFilters[i] || state.filter;
+    }
+
     function renderGrid() {
       const cfg = getActiveConfig();
       const count = LAYOUT_COUNTS[state.layout];
@@ -971,10 +930,26 @@
         slot.style.border = cfg.border;
 
         if (state.photos[i]) {
+          const effFilter = getEffectiveSlotFilter(i);
+          const isBW = effFilter === 'bw' || effFilter === 'noir';
+
           const img = document.createElement('img');
           img.src = state.photos[i];
-          img.className = `filter-${state.filter}`;
+          img.className = `filter-${effFilter}`;
           slot.appendChild(img);
+
+          // Per-slot Normal Color vs B&W toggle button
+          const bwBtn = document.createElement('button');
+          bwBtn.type = 'button';
+          bwBtn.className = `slot-bw-btn ${isBW ? 'is-bw' : ''}`;
+          bwBtn.textContent = isBW ? 'COLOR' : 'B&W';
+          bwBtn.title = isBW ? 'Switch this cut to Normal Color' : 'Switch this cut to Black & White';
+          bwBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.slotFilters[i] = isBW ? 'normal' : 'bw';
+            renderGrid();
+          });
+          slot.appendChild(bwBtn);
 
           const badge = document.createElement('span');
           badge.className = 'slot-badge';
@@ -1032,14 +1007,12 @@
       ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     }
 
-    // Build crisp PNG data URL from any uploaded image with shape + die-cut border + BG knockout
-    function createPhotoStickerDataURL(img, shape, whiteBorder, bgThreshold) {
+    function createPhotoStickerDataURL(img, shape, whiteBorder, bgThreshold, makeBW) {
       const S = 360, P = 28, inner = S - P * 2, C = S / 2, R = inner / 2;
       const out = document.createElement('canvas');
       out.width = S; out.height = S;
       const ctx = out.getContext('2d');
 
-      // Step 1: Prepare optional white-background knock-out
       const proc = document.createElement('canvas');
       proc.width = inner; proc.height = inner;
       const pCtx = proc.getContext('2d');
@@ -1052,13 +1025,16 @@
         drawImageCover(pCtx, img, 0, 0, inner, inner);
       }
 
-      if (bgThreshold > 0) {
+      if (bgThreshold > 0 || makeBW) {
         const imgData = pCtx.getImageData(0, 0, inner, inner);
         const d = imgData.data;
         const cut = 255 - bgThreshold;
         for (let i = 0; i < d.length; i += 4) {
-          if (d[i] >= cut && d[i + 1] >= cut && d[i + 2] >= cut) {
+          if (bgThreshold > 0 && d[i] >= cut && d[i + 1] >= cut && d[i + 2] >= cut) {
             d[i + 3] = 0;
+          } else if (makeBW) {
+            const lum = Math.min(255, Math.max(0, ((0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) - 128) * 1.15 + 128));
+            d[i] = d[i + 1] = d[i + 2] = lum;
           }
         }
         pCtx.putImageData(imgData, 0, 0);
@@ -1090,13 +1066,9 @@
         if (whiteBorder) {
           ctx.save();
           applyShape();
-          ctx.lineJoin = 'round';
-          ctx.lineCap = 'round';
-          ctx.lineWidth = 22;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
-          ctx.fillStyle = '#ffffff';
-          ctx.fill();
+          ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+          ctx.lineWidth = 22; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.fill();
           ctx.restore();
         }
 
@@ -1110,7 +1082,6 @@
       return out.toDataURL('image/png');
     }
 
-    // Generate built-in BTS / K-booth preset die-cut stickers
     function generatePresetStickers() {
       const makeEmojiSticker = (emoji) => {
         const S = 180;
@@ -1118,7 +1089,6 @@
         const ctx = c.getContext('2d');
         ctx.font = '106px sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        // Thick white sticker contour
         ctx.lineWidth = 18; ctx.lineJoin = 'round'; ctx.strokeStyle = '#ffffff';
         ctx.strokeText(emoji, S / 2, S / 2 + 6);
         ctx.fillText(emoji, S / 2, S / 2 + 6);
@@ -1128,13 +1098,11 @@
       const makeVectorSticker = (drawFn) => {
         const S = 180;
         const c = document.createElement('canvas'); c.width = S; c.height = S;
-        const ctx = c.getContext('2d');
-        drawFn(ctx, S);
+        drawFn(c.getContext('2d'), S);
         return c.toDataURL('image/png');
       };
 
-      const presets = [
-        // ARMY Purple Heart
+      state.trayStickers = [
         makeVectorSticker((ctx, S) => {
           drawHeartPath(ctx, S/2, S/2 + 4, 58);
           ctx.lineWidth = 18; ctx.lineJoin = 'round'; ctx.strokeStyle = '#ffffff'; ctx.stroke();
@@ -1142,48 +1110,37 @@
           g.addColorStop(0, '#c084fc'); g.addColorStop(1, '#7e22ce');
           ctx.fillStyle = g; ctx.fill();
         }),
-        // ARMY Bomb Lightstick
         makeVectorSticker((ctx, S) => {
           ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          // White outline
           ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 22;
           ctx.beginPath(); ctx.arc(S/2, 68, 38, 0, Math.PI * 2); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(S/2, 102); ctx.lineTo(S/2, 152); ctx.stroke();
-          // Handle
           ctx.fillStyle = '#1f2937'; ctx.fillRect(S/2 - 10, 96, 20, 56);
           ctx.fillStyle = '#ef4444'; ctx.fillRect(S/2 - 10, 106, 20, 8);
-          // Globe
           ctx.beginPath(); ctx.arc(S/2, 68, 36, 0, Math.PI * 2);
           ctx.fillStyle = '#f8fafc'; ctx.fill();
           ctx.lineWidth = 3; ctx.strokeStyle = '#334155'; ctx.stroke();
           ctx.beginPath(); ctx.arc(S/2 - 10, 56, 8, 0, Math.PI * 2); ctx.fillStyle = '#c084fc'; ctx.fill();
         }),
-        // ARIRANG Red Emblem Sticker
         makeVectorSticker((ctx, S) => {
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(S/2, S/2, 74, 0, Math.PI*2); ctx.fill();
-          ctx.fillStyle = '#161616';
-          ctx.beginPath(); ctx.arc(S/2, S/2, 64, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(S/2, S/2, 74, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#161616'; ctx.beginPath(); ctx.arc(S/2, S/2, 64, 0, Math.PI*2); ctx.fill();
           drawArirangEmblem(ctx, S/2, S/2, 16, '#ef2b2d', '#161616');
         }),
-        // LY Single-Line Flower Sticker
         makeVectorSticker((ctx, S) => {
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(S/2, S/2, 72, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(S/2, S/2, 72, 0, Math.PI*2); ctx.fill();
           ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 5; ctx.lineCap = 'round';
           ctx.beginPath(); ctx.moveTo(S/2, 138); ctx.lineTo(S/2, 86); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(S/2, 86); ctx.bezierCurveTo(S/2-34, 68, S/2-34, 34, S/2, 48); ctx.bezierCurveTo(S/2+34, 34, S/2+34, 68, S/2, 86); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(S/2, 86); ctx.bezierCurveTo(S/2-50, 86, S/2-56, 52, S/2-24, 54); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(S/2, 86); ctx.bezierCurveTo(S/2+50, 86, S/2+56, 52, S/2+24, 54); ctx.stroke();
         }),
-        // Butter Heart
         makeVectorSticker((ctx, S) => {
           drawHeartPath(ctx, S/2, S/2 + 4, 58);
           ctx.lineWidth = 18; ctx.lineJoin = 'round'; ctx.strokeStyle = '#ffffff'; ctx.stroke();
           ctx.fillStyle = '#ffdf2b'; ctx.fill();
           ctx.lineWidth = 5; ctx.strokeStyle = '#141414'; ctx.stroke();
         }),
-        // Disco Sparkle
         makeVectorSticker((ctx, S) => {
           drawStar(ctx, S/2, S/2, 62, '#ffffff');
           drawStar(ctx, S/2, S/2, 48, '#ffd166');
@@ -1201,8 +1158,6 @@
         makeEmojiSticker('📸'),
         makeEmojiSticker('🔥')
       ];
-
-      state.trayStickers = presets;
       renderStickerTray();
     }
 
@@ -1220,15 +1175,9 @@
 
     function addStickerToFrame(src) {
       const id = 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-      // Slight offset so multiple added stickers don't stack invisibly
       const offset = (state.placedStickers.length % 5) * 0.04;
       state.placedStickers.push({
-        id,
-        src,
-        xPct: 0.5 + (offset - 0.08),
-        yPct: 0.45 + (offset - 0.08),
-        sizePct: 0.18,
-        rotation: 0
+        id, src, xPct: 0.5 + (offset - 0.08), yPct: 0.45 + (offset - 0.08), sizePct: 0.18, rotation: 0
       });
       state.selectedStickerId = id;
       renderPlacedStickers();
@@ -1265,11 +1214,9 @@
         });
         el.appendChild(delBtn);
 
-        // Pointer drag logic (works for mouse & touch)
         el.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
           state.selectedStickerId = stk.id;
-          // Bring to front
           state.placedStickers = state.placedStickers.filter(s => s.id !== stk.id);
           state.placedStickers.push(stk);
           renderPlacedStickers();
@@ -1311,7 +1258,6 @@
       }
     }
 
-    // Sticker Shape & Photo Upload to Sticker
     document.querySelectorAll('#stickerShapePills .pill-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#stickerShapePills .pill-btn').forEach(b => b.classList.remove('active'));
@@ -1320,10 +1266,7 @@
       });
     });
 
-    stickerBgThreshold.addEventListener('input', () => {
-      bgThreshVal.textContent = stickerBgThreshold.value;
-    });
-
+    stickerBgThreshold.addEventListener('input', () => { bgThreshVal.textContent = stickerBgThreshold.value; });
     btnCreatePhotoSticker.addEventListener('click', () => stickerFileInput.click());
 
     stickerFileInput.addEventListener('change', async (e) => {
@@ -1332,10 +1275,8 @@
         const dataUrl = await readFileAsDataURL(file);
         const img = await loadImage(dataUrl);
         const stickerUrl = createPhotoStickerDataURL(
-          img,
-          state.stickerShape,
-          stickerWhiteBorder.checked,
-          parseInt(stickerBgThreshold.value, 10)
+          img, state.stickerShape, stickerWhiteBorder.checked,
+          parseInt(stickerBgThreshold.value, 10), stickerBW.checked
         );
         state.trayStickers.unshift(stickerUrl);
         addStickerToFrame(stickerUrl);
@@ -1344,7 +1285,6 @@
       stickerFileInput.value = '';
     });
 
-    // Selected Sticker Controls
     stickerSizeSlider.addEventListener('input', () => {
       const stk = state.placedStickers.find(s => s.id === state.selectedStickerId);
       if (!stk) return;
@@ -1365,12 +1305,7 @@
       const stk = state.placedStickers.find(s => s.id === state.selectedStickerId);
       if (!stk) return;
       const id = 'stk_' + Date.now();
-      state.placedStickers.push({
-        ...stk,
-        id,
-        xPct: Math.min(0.92, stk.xPct + 0.06),
-        yPct: Math.min(0.92, stk.yPct + 0.06)
-      });
+      state.placedStickers.push({ ...stk, id, xPct: Math.min(0.92, stk.xPct + 0.06), yPct: Math.min(0.92, stk.yPct + 0.06) });
       state.selectedStickerId = id;
       renderPlacedStickers();
     });
@@ -1401,6 +1336,7 @@
         document.querySelectorAll('#filterPills .pill-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         state.filter = btn.dataset.filter;
+        state.slotFilters.fill(null); // reset per-slot overrides when selecting global filter
         video.className = `filter-${state.filter}`;
         renderGrid();
       });
@@ -1546,16 +1482,34 @@
       singleFileInput.value = '';
     });
 
-    btnClearAll.addEventListener('click', () => { state.photos.fill(null); renderGrid(); });
+    btnClearAll.addEventListener('click', () => {
+      state.photos.fill(null);
+      state.slotFilters.fill(null);
+      renderGrid();
+    });
 
-    /* --- High-Res PNG Export (Frame + Photos + Stickers) --- */
+    /* --- High-Res PNG Export --- */
     function getCanvasFilterString(f) {
       return ({
+        normal: 'none',
         kflash: 'contrast(1.18) brightness(1.06) saturate(1.12) sepia(0.06)',
+        peach: 'contrast(1.04) brightness(1.08) saturate(1.14) hue-rotate(-5deg)',
         film: 'contrast(1.06) brightness(1.04) saturate(0.95) sepia(0.14)',
-        mono: 'grayscale(1) contrast(1.28) brightness(1.02)',
-        peach: 'contrast(1.04) brightness(1.08) saturate(1.14) hue-rotate(-5deg)'
+        bw: 'grayscale(1) contrast(1.18) brightness(1.04)',
+        noir: 'grayscale(1) contrast(1.48) brightness(0.95)'
       })[f] || 'none';
+    }
+
+    // Fallback grayscale pixel conversion if ctx.filter is unsupported in an older browser
+    function applyGrayscaleFallback(ctx, x, y, w, h, contrastFactor) {
+      const data = ctx.getImageData(x, y, w, h);
+      const d = data.data;
+      for (let i = 0; i < d.length; i += 4) {
+        let g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        g = Math.min(255, Math.max(0, (g - 128) * contrastFactor + 128));
+        d[i] = d[i + 1] = d[i + 2] = g;
+      }
+      ctx.putImageData(data, x, y);
     }
 
     function drawArirangEmblem(ctx, cx, cy, r, color, bgColor) {
@@ -1593,6 +1547,7 @@
       const title = inputTitle.value.trim() || cfg.title;
       const canvas = document.getElementById('exportCanvas');
       const ctx = canvas.getContext('2d');
+      const supportsCtxFilter = 'filter' in ctx;
 
       const W = 1080, H = state.layout === '1x4' ? 2040 : 1880;
       canvas.width = W; canvas.height = H;
@@ -1683,6 +1638,8 @@
       for (let i = 0; i < count; i++) {
         const c = i % cols, r = Math.floor(i / cols);
         const x = startX + c * (slotW + gap), y = topY + r * (slotH + gap);
+        const effFilter = getEffectiveSlotFilter(i);
+
         ctx.save();
         drawRoundedRectPath(ctx, x, y, slotW, slotH, radius);
         ctx.clip();
@@ -1690,9 +1647,14 @@
         ctx.fillRect(x, y, slotW, slotH);
         if (state.photos[i]) {
           const img = await loadImage(state.photos[i]);
-          ctx.filter = getCanvasFilterString(state.filter);
+          if (supportsCtxFilter) {
+            ctx.filter = getCanvasFilterString(effFilter);
+          }
           drawImageCover(ctx, img, x, y, slotW, slotH);
           ctx.filter = 'none';
+          if (!supportsCtxFilter && (effFilter === 'bw' || effFilter === 'noir')) {
+            applyGrayscaleFallback(ctx, Math.round(x), Math.round(y), Math.round(slotW), Math.round(slotH), effFilter === 'noir' ? 1.45 : 1.18);
+          }
         }
         ctx.restore();
 
