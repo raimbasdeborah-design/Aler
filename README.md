@@ -33,13 +33,3 @@ Each era changes the entire frame layout—including background artwork, photo b
   - Renders the complete concept frame, center-cropped filtered photos, and vector-drawn emblems onto an HTML5 Canvas (`1080×1880` or `1080×2040`).
 
 ---
-
-## Getting Started
-
-### 1. Save the App
-Save the HTML code as `photobooth.html` inside a project folder:
-
-```text
-album-era-photobooth/
-├── photobooth.html
-└── README.md
